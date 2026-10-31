@@ -128,8 +128,8 @@ export function MapSandbox() {
           </div>
 
           <div
-            role="application"
-            aria-label={`${activeLayer.label} field map over satellite imagery`}
+            role="region"
+            aria-label={`${activeLayer.label} field map`}
             className="relative aspect-[16/10] w-full overflow-hidden border border-rule bg-background"
           >
             {useFallback ? (

@@ -14,7 +14,17 @@ import {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
-import { buildMapStyle, layerPaint } from "@/lib/maplibre-style";
+import {
+  applyBasemap,
+  buildMapStyle,
+  layerPaint,
+} from "@/lib/maplibre-style";
+import { MapBasemapToggle } from "@/components/map/map-basemap-toggle";
+import {
+  basemapById,
+  defaultBasemapId,
+  type BasemapId,
+} from "@/data/map-basemaps";
 import {
   fitBoundsOptions,
   mapCenter,
@@ -87,6 +97,14 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
   const activeLayerRef = useRef<MapLayer | null>(null);
   const [ready, setReady] = useState(false);
   const [degraded, setDegraded] = useState(false);
+  const [basemapId, setBasemapId] = useState<BasemapId>(defaultBasemapId);
+  const basemap = basemapById(basemapId);
+  /**
+   * Read by the mount / framing callbacks, which must not re-run when the
+   * basemap changes. The effect below keeps it in sync after each render.
+   */
+  const basemapRef = useRef<BasemapId>(basemapId);
+  const appliedBasemapRef = useRef<BasemapId | null>(null);
 
   /**
    * Callbacks are held in refs and refreshed after every render, so the
@@ -107,6 +125,7 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
     onFeatureSelectRef.current = onFeatureSelect;
     onWebGLErrorRef.current = onWebGLError;
     opacityRef.current = opacity;
+    basemapRef.current = basemapId;
   });
 
   const activeLayer = useMemo(
@@ -121,11 +140,16 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
     const container = containerRef.current;
     if (!container) return;
     let canceled = false;
+    const initialBasemap = basemapById(basemapRef.current);
     const map = new MLMap({
       container,
-      style: buildMapStyle(),
+      style: buildMapStyle(initialBasemap.id),
       center: mapCenter,
       zoom: mapZoom,
+      // The primary basemap opens tilted so the terrain mesh is legible
+      // immediately; the satellite basemap starts flat.
+      pitch: initialBasemap.pitch,
+      maxPitch: 75,
       attributionControl: false,
       cooperativeGestures: true,
       hash: false,
@@ -133,7 +157,8 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
     mapRef.current = map;
 
     map.addControl(
-      new NavigationControl({ showCompass: false, visualizePitch: false }),
+      // The compass doubles as the pitch/rotate control in the 3D view.
+      new NavigationControl({ showCompass: true, visualizePitch: true }),
       "top-right"
     );
     map.addControl(
@@ -165,6 +190,11 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
     });
 
     map.on("load", () => {
+      // Style is built for `basemapRef.current`, but applying it here also
+      // installs the terrain mesh before the first frame. `animate: false`
+      // keeps the opening view from easing into its own pitch.
+      applyBasemap(map, basemapRef.current, { animate: false });
+      appliedBasemapRef.current = basemapRef.current;
       map.resize();
       if (!canceled) setReady(true);
     });
@@ -185,6 +215,22 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
       mapRef.current = null;
     };
   }, []);
+
+  /**
+   * Apply a basemap change without touching the style: imagery paint,
+   * hillshade visibility, the terrain mesh and the camera pitch all swap in
+   * place, so data layers, selection and camera position survive.
+   *
+   * The load handler above has already applied the opening basemap, so this
+   * skips the first `ready` pass and only runs on genuine switches.
+   */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    if (appliedBasemapRef.current === basemapId) return;
+    appliedBasemapRef.current = basemapId;
+    applyBasemap(map, basemapId);
+  }, [basemapId, ready]);
 
   /**
    * Layer swapping, camera framing, and hit-testing live in one effect so the
@@ -209,10 +255,18 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
 
     const frame = (bounds: Bounds) => {
       if (!mapRef.current) return;
+      // keepFrameTilt: fitBounds otherwise resets pitch, so every tab switch
+      // would flatten the 3D basemap back to a plan view.
+      const pitch = basemapById(basemapRef.current).pitch;
       // A degenerate footprint (a single point, or every feature at one
       // coordinate) makes fitBounds throw; fall back to a centred view.
       if (!(bounds[2] > bounds[0] && bounds[3] > bounds[1])) {
-        map.easeTo({ center: [bounds[0], bounds[1]], zoom: 13, duration: 900 });
+        map.easeTo({
+          center: [bounds[0], bounds[1]],
+          zoom: 13,
+          pitch,
+          duration: 900,
+        });
         return;
       }
       map.fitBounds(
@@ -220,7 +274,7 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
           [bounds[0], bounds[1]],
           [bounds[2], bounds[3]],
         ],
-        fitBoundsOptions
+        { ...fitBoundsOptions, pitch }
       );
     };
 
@@ -360,11 +414,7 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
   }, [opacity, ready]);
 
   return (
-    <div
-      className="relative h-full w-full bg-background"
-      aria-label="Interactive map of forestry sample data over Spain"
-      role="application"
-    >
+    <div className="relative h-full w-full bg-background">
       {/**
         MapLibre adds its own `maplibregl-map` class to this node, and that
         class carries `position: relative` with no width/height. Because the
@@ -373,8 +423,19 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
         `absolute inset-0` container collapses to zero height and the map
         renders nothing at all. An explicit `h-full w-full` survives the
         override because `.maplibregl-map` sets no height of its own.
+
+        `role="application"` stays on the MapLibre surface only, so the
+        basemap toggle is not an interactive descendant of the map widget.
       */}
-      <div ref={containerRef} className="h-full w-full" />
+      <div
+        ref={containerRef}
+        className="h-full w-full"
+        role="application"
+        aria-label={`${basemap.label} — interactive map of forestry sample data over Spain`}
+      />
+      <div className="absolute left-2.5 top-2.5 z-10">
+        <MapBasemapToggle value={basemapId} onValueChange={setBasemapId} />
+      </div>
       {degraded ? (
         <div className="pointer-events-none absolute left-1/2 top-4 z-10 -translate-x-1/2 border border-border bg-card/95 px-3 py-2 text-center font-mono text-xs text-muted-foreground">
           <span className="text-brand-strong">{"// map degraded"}</span>

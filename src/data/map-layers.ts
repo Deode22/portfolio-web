@@ -155,7 +155,7 @@ export function vectorViewOf(layer: MapLayer): VectorMapLayer | null {
 }
 
 export const mapIntro =
-  "A tilted-down satellite basemap with the same layer types my pipelines publish. Toggle a layer, then click a feature to read its attributes.";
+  "A 3D terrain view of ArcGIS satellite imagery, with the same layer types my pipelines publish. Switch to the flat satellite basemap for a plan reading, toggle a layer, then click a feature to read its attributes.";
 
 /** Copy for the three non-live map states. */
 export const mapStatusCopy = {
