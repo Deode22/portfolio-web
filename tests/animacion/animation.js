@@ -545,12 +545,14 @@ function buildMotes(randomSeed) {
 }
 
 function measureFont() {
-  const targetFont = Math.max(8, Math.min(11, Math.sqrt((window.innerWidth * window.innerHeight) / (0.69 * 15000))));
-  let fontPx = targetFont;
-  const maxCells = 24000;
-  const estCells = (window.innerWidth * window.innerHeight) / (0.69 * fontPx * fontPx);
+  const area = window.innerWidth * window.innerHeight;
+  const targetCells = 40000;
+  const maxCells = 60000;
+  let fontPx = Math.sqrt(area / (0.69 * targetCells));
+  fontPx = Math.max(5.4, Math.min(9.5, fontPx));
+  const estCells = area / (0.69 * fontPx * fontPx);
   if (estCells > maxCells) {
-    fontPx = Math.sqrt((window.innerWidth * window.innerHeight) / (0.69 * maxCells));
+    fontPx = Math.sqrt(area / (0.69 * maxCells));
   }
   ctx.font = `${FONT_WEIGHT} ${fontPx}px ${FONT_STACK}`;
   const advance = ctx.measureText("M").width;
