@@ -33,7 +33,11 @@ export function HeroSection() {
 
       <div className="mx-auto w-full max-w-shell px-5 sm:px-6 lg:px-8">
         {/* Console status bar — the hero's counterpart to the section rail. */}
-        <div className="flex items-center gap-4 border-b border-rule py-4">
+        <div
+          data-reveal
+          style={{ transitionDelay: "60ms" }}
+          className="flex items-center gap-4 border-b border-rule py-4"
+        >
           <span className="numeric label-mono text-brand-strong">
             {meta.index}
           </span>
@@ -48,6 +52,8 @@ export function HeroSection() {
           <div className="flex min-w-0 flex-col">
             <h1
               id="hero-heading"
+              data-reveal
+              style={{ transitionDelay: "120ms" }}
               className="headline text-[clamp(2.75rem,9.5vw,6rem)] leading-[0.92] text-foreground"
             >
               {firstName}
@@ -55,19 +61,35 @@ export function HeroSection() {
               <span className="text-brand-strong">{rest.join(" ")}</span>
             </h1>
 
-            <p className="mt-7 max-w-[26ch] font-heading text-lg leading-snug text-foreground whitespace-pre-line md:text-xl">
+            <p
+              data-reveal
+              style={{ transitionDelay: "190ms" }}
+              className="mt-7 max-w-[26ch] font-heading text-lg leading-snug text-foreground whitespace-pre-line md:text-xl"
+            >
               {siteCopy.title}
             </p>
 
-            <p className="prose-body mt-5 text-lg leading-relaxed text-foreground/90 md:text-xl">
+            <p
+              data-reveal
+              style={{ transitionDelay: "250ms" }}
+              className="prose-body mt-5 text-lg leading-relaxed text-foreground/90 md:text-xl"
+            >
               {siteCopy.valueProp}.
             </p>
 
-            <p className="prose-body mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+            <p
+              data-reveal
+              style={{ transitionDelay: "310ms" }}
+              className="prose-body mt-4 text-sm leading-relaxed text-muted-foreground md:text-base"
+            >
               {siteCopy.description}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-3">
+            <div
+              data-reveal
+              style={{ transitionDelay: "370ms" }}
+              className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-3"
+            >
               <Button asChild size="lg">
                 <a href={siteCopy.github} target="_blank" rel="noopener noreferrer">
                   <Code data-icon="inline-start" />
@@ -98,7 +120,11 @@ export function HeroSection() {
 
           {/* Portrait plate. The image slot carries the only real photography
               on the page, so it gets a lifted surface and a hairline edge. */}
-          <div className="lg:justify-self-end">
+          <div
+            data-reveal="clip"
+            style={{ transitionDelay: "220ms" }}
+            className="lg:justify-self-end"
+          >
             <div className="relative aspect-[4/5] w-full max-w-[15rem] overflow-hidden border border-rule bg-surface lg:w-[15rem]">
               <AssetImage
                 path={siteCopy.avatarPath}
@@ -109,7 +135,11 @@ export function HeroSection() {
                 className="bg-surface"
               />
             </div>
-            <p className="numeric label-mono mt-3 text-muted-foreground">
+            <p
+              data-reveal
+              style={{ transitionDelay: "380ms" }}
+              className="numeric label-mono mt-3 text-muted-foreground"
+            >
               {siteCopy.coordinates}
             </p>
           </div>
@@ -118,7 +148,11 @@ export function HeroSection() {
         {/* Instrument readout — three figures on one shared hairline, sized to
             read as evidence rather than as headline decoration. */}
         <Suspense>
-          <div className="border-t border-rule">
+          <div
+            data-reveal
+            style={{ transitionDelay: "440ms" }}
+            className="border-t border-rule"
+          >
             <dl className="grid grid-cols-1 sm:grid-cols-3">
               {stats.map((s, i) => (
                 <StatCounter

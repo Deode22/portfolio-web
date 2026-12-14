@@ -92,6 +92,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("dark h-full antialiased", inter.variable, spaceGrotesk.variable, jetbrains.variable)}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <noscript>
+          <style>{"[data-entrance]{display:none!important}"}</style>
+        </noscript>
         <a
           href="#main"
           className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:bg-brand-strong focus-visible:px-3 focus-visible:py-2 focus-visible:text-brand-strong-foreground"
