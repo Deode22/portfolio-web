@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCII Bloom — test</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0A0B0A;
+      overflow: hidden;
+    }
+    #stage {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      cursor: crosshair;
+    }
+    #hint {
+      position: fixed;
+      left: 20px;
+      bottom: 14px;
+      font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.08em;
+      color: #C08050;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+    #hint.visible {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Animación ASCII de un árbol que crece"></canvas>
+  <div id="hint">mueve el ratón para florecer · click para replantar</div>
+  <script src="./animation.js"></script>
+</body>
+</html>

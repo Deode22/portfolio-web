@@ -11,7 +11,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "assets:sync": "node scripts/sync-assets.mjs",
-    "rasters:build": "node scripts/build-rusle-raster.mjs && node scripts/build-hydric-raster.mjs && node scripts/build-disturbance-raster.mjs && node scripts/build-lidar-raster.mjs"
+    "rasters:build": "node scripts/build-rusle-raster.mjs && node scripts/build-hydric-raster.mjs && node scripts/build-disturbance-raster.mjs && node scripts/build-lidar-raster.mjs",
+    "animation": "node tests/animacion/serve.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
