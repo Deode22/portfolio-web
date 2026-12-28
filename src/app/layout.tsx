@@ -41,8 +41,8 @@ const ogImage = resolveAsset("images/og-image.png", "image");
 export const metadata: Metadata = {
   metadataBase: new URL(siteCopy.siteOrigin),
   title: {
-    default: `${siteCopy.name} — ${siteCopy.title}`,
-    template: `%s — ${siteCopy.name}`,
+    default: siteCopy.tabTitle,
+    template: `%s — ${siteCopy.tabTitle}`,
   },
   description: siteCopy.description,
   authors: [{ name: siteCopy.name }],

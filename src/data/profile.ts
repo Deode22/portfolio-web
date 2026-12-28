@@ -1,5 +1,6 @@
 export const siteCopy = {
   name: "Daniel Fernández Villanueva",
+  tabTitle: "Daniel Fernández",
   shortName: "Daniel F. V.",
   title: "Geospatial Data Engineer\nForestry Domain Expert",
   valueProp:

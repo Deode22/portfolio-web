@@ -7,6 +7,7 @@ export type { SectionId, SectionMeta } from "./sections";
 export type { Stat } from "./stats";
 export type { Experience } from "./experience";
 export type { Project, ProjectSpan } from "./projects";
+export type { Highlight, HighlightLink } from "./highlights";
 export type { SkillGroup } from "./skills";
 export type { PipelineNode } from "./pipeline";
 export type {

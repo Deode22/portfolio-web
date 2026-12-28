@@ -1,8 +1,9 @@
 # Architecture
 
-The portfolio is one `/app/page.tsx` route, six server-rendered sections,
-and one client-only map sandbox. State is local; nothing is fetched at
-request time other than the GeoJSON layers.
+The portfolio is one `/app/page.tsx` route, a stack of server-rendered
+sections, and client leaves for the map sandbox, reveal motion and the
+pipeline. State is local; nothing is fetched at request time other than the
+GeoJSON layers and map tiles.
 
 ## Layout
 
@@ -10,13 +11,14 @@ request time other than the GeoJSON layers.
 src/
 ├── app/
 │   ├── layout.tsx       font wiring, body, skip-link, metadata
-│   └── page.tsx         composes the six sections in order
+│   └── page.tsx         composes the sections in order
 ├── components/
 │   ├── site/             site-header.tsx (sticky mono nav)
 │   ├── sections/        one file per top-level section + small cards
-│   │                     hero-section, hero-stat, map-sandbox-section,
-│   │                     projects-section, project-card, pipeline-section,
-│   │                     stack-section, contact-section
+│   │                     hero-section, hero-stat, highlight-card,
+│   │                     map-sandbox-section, projects-section,
+│   │                     project-entry, experience-section,
+│   │                     pipeline-section, stack-section, contact-section
 │   ├── map/             client-only map sandbox
 │   │                    map-sandbox (orchestrator), map-canvas (MapLibre),
 │   │                    map-layer-toggle (ToggleGroup), map-feature-panel,
@@ -28,6 +30,7 @@ src/
 public/
 ├── documents/            CV placeholder (TODO)
 ├── images/               avatar (moved) + og-image (TODO)
+├── about/                About flashcard plate (CartoCanvas)
 ├── projects/             4 project previews (all TODO)
 ├── geojson/              4 mock feature layers (TODO replace)
 └── maplibre/             mirrored MapLibre ESM worker + shared chunk
@@ -59,6 +62,7 @@ the hairline-bordered `AssetPlaceholder`.
 | `src/app/page.tsx`                    | Server — composes sections                       |
 | `sections/hero-section.tsx`           | Server — section chrome                          |
 | `sections/hero-stat.tsx`              | **Client** — `useInView` + `useSpring`          |
+| `sections/highlight-card.tsx`         | Server — About flashcard rendered in the hero    |
 | `sections/map-sandbox-section.tsx`    | Server shell                                     |
 | `map/map-sandbox.tsx`                 | **Client** — owns dynamic canvas + UI state      |
 | `map/map-canvas.tsx`                  | **Client** — MapLibre touches `window`          |

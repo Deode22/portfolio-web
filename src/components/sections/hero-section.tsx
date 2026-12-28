@@ -4,10 +4,12 @@ import { ArrowDownToLine, ArrowUpRight, Code, Briefcase } from "lucide-react";
 import { siteCopy } from "@/data/profile";
 import { sectionMeta } from "@/data/sections";
 import { stats } from "@/data/stats";
+import { highlights } from "@/data/highlights";
 import { assetUrl, resolveAsset } from "@/lib/assets";
 import { Button } from "@/components/ui/button";
 import { AssetImage } from "@/components/ui/asset-image";
 import { StatCounter } from "@/components/sections/hero-stat";
+import { HighlightCard } from "@/components/sections/highlight-card";
 
 export function HeroSection() {
   const meta = sectionMeta("hero");
@@ -168,6 +170,20 @@ export function HeroSection() {
             </dl>
           </div>
         </Suspense>
+
+        {/* About feature — the flashcard lives inside About rather than as a
+            separate section in the nav. */}
+        <div
+          data-reveal
+          style={{ transitionDelay: "500ms" }}
+          className="pb-14 pt-10 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-16"
+        >
+          <div className="flex flex-col gap-6">
+            {highlights.map((highlight) => (
+              <HighlightCard key={highlight.id} highlight={highlight} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

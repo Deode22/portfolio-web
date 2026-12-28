@@ -38,6 +38,13 @@ const manifest: ReadonlyArray<Asset> = [
     bytes: 0
   },
   {
+    path: "about/cartocanvas.jpg",
+    kind: "image",
+    label: "CartoCanvas ISO 7200 sheet",
+    status: "present",
+    bytes: 366585
+  },
+  {
     path: "projects/rusle-cli.png",
     kind: "image",
     label: "rusle-cli preview",

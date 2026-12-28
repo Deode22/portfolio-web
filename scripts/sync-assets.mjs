@@ -84,6 +84,13 @@ const expectedAssets = [
   { path: "images/avatar.jpg", kind: "image", label: "Avatar" },
   { path: "images/og-image.png", kind: "image", label: "OG card" },
 
+  // About section flashcard
+  {
+    path: "about/cartocanvas.jpg",
+    kind: "image",
+    label: "CartoCanvas ISO 7200 sheet",
+  },
+
   // Project previews
   { path: "projects/rusle-cli.png", kind: "image", label: "rusle-cli preview" },
   { path: "projects/extractor-aemet.png", kind: "image", label: "extractor_aemet preview" },
@@ -101,7 +108,7 @@ const expectedAssets = [
  * Create-Next-App boilerplate svgs at the public root, the vendored MapLibre
  * worker mirror) is deliberately not indexed: those are not page assets.
  */
-const SCAN_DIRS = ["documents", "images", "projects", "geojson"];
+const SCAN_DIRS = ["documents", "images", "about", "projects", "geojson"];
 
 const KIND_BY_EXT = new Map([
   [".pdf", "pdf"],

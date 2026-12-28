@@ -29,11 +29,11 @@ const G_O = CHAR_IDX["o"];
 const G_DOT = CHAR_IDX["."];
 
 const PALETTE_DEFS = [
-  { start: 0, steps: 40, stops: ["#1b120c", "#332216", "#573a25", "#845536", "#b37749", "#dd9f68", "#f7d9ae"] },
-  { start: 40, steps: 14, stops: ["#14180f", "#2a2c1a", "#444326", "#666038"] },
-  { start: 54, steps: 36, stops: ["#3a1222", "#6e1e3f", "#a82d63", "#e04a8c", "#ff6fa9", "#ffa3c8", "#ffd9e8"] },
-  { start: 90, steps: 20, stops: ["#3d2a14", "#7b5728", "#c08a42", "#ffdaa0"] },
-  { start: 110, steps: 26, stops: ["#101c0e", "#1d3316", "#2f511f", "#48772d", "#6a9d3f", "#96c464", "#c9e39e"] },
+  { start: 0, steps: 40, stops: ["#2f2014", "#4f3520", "#7a5332", "#a87045", "#d08f58", "#efb27c", "#ffe4c0"] },
+  { start: 40, steps: 14, stops: ["#273a1c", "#43592a", "#637a3a", "#8aa557"] },
+  { start: 54, steps: 36, stops: ["#5f1f38", "#932e5c", "#ce4384", "#f260a0", "#ff84b8", "#ffb7d3", "#ffe8f2"] },
+  { start: 90, steps: 20, stops: ["#5c3f1e", "#9c6d31", "#dba150", "#ffe6b0"] },
+  { start: 110, steps: 26, stops: ["#203618", "#335524", "#4c7932", "#6da044", "#8fc15d", "#b8dd86", "#e2f3c2"] },
 ];
 const BARK_START = 0;
 const BARK_STEPS = 40;
@@ -619,9 +619,9 @@ function resize() {
   glowCanvas.height = Math.max(1, Math.round(canvas.height / 4));
 
   bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.47, 0, W * 0.5, H * 0.47, Math.hypot(W, H) * 0.62);
-  bgGrad.addColorStop(0, "#16120e");
-  bgGrad.addColorStop(0.5, "#0d0c0a");
-  bgGrad.addColorStop(1, "#070807");
+  bgGrad.addColorStop(0, "#231c15");
+  bgGrad.addColorStop(0.5, "#13110e");
+  bgGrad.addColorStop(1, "#0a0b0a");
 
   radius = Math.max(48, Math.min(W, H) * 0.08);
   tree = buildTree3D(seed);
@@ -1436,7 +1436,7 @@ function drawScene() {
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "lighter";
-  ctx.globalAlpha = 0.22;
+  ctx.globalAlpha = 0.28;
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(glowCanvas, 0, 0, canvas.width, canvas.height);
   ctx.restore();

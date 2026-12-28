@@ -45,7 +45,8 @@ So missing thumbnails never break the page — they show a labelled box.
 | `documents/Daniel_Fernandez_CV.pdf`               | missing → TODO  |
 | `images/avatar.jpg`                               | present         |
 | `images/og-image.png`                             | missing → TODO  |
-| `projects/rusle-cli.png`                          | missing → TODO  |
+| `about/cartocanvas.jpg`                           | present         |
+| `projects/rusle-cli.png`                          | present         |
 | `projects/extractor-aemet.png`                    | missing → TODO  |
 | `projects/prophet-predicting.png`                 | missing → TODO  |
 | `projects/digital-twin-lidar.png`                 | missing → TODO  |
