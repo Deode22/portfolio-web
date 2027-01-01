@@ -80,17 +80,18 @@ with a `ResizeObserver`, and remaps the palette to the CSS ink colour when
 
 Pieces currently on the page (copy/aria in `src/data/ascii.ts`):
 
-| Where                       | Piece             | Mode                        |
-| --------------------------- | ----------------- | --------------------------- |
-| About specimen plate (hero) | `growing-tree`    | full colour, `dots` look    |
-| Map heading                 | `wireframe-globe` | mono moss                   |
-| Stack heading               | `fern-fractal`    | mono moss                   |
-| Contact close               | `mountain-sunrise`| full colour                 |
+| Where        | Piece             | Mode         |
+| ------------ | ----------------- | ------------ |
+| Map heading  | `wireframe-globe` | mono moss    |
+| Stack heading| `fern-fractal`    | mono moss    |
+| Contact close| `mountain-sunrise`| full colour  |
 
-The site no longer runs a first-load entrance animation; the hero (with the
-portrait plate) is visible immediately. The header's `00 Tree` nav item (and the
-`0` key) scrolls to the living-canopy plate and dispatches a replay event that
-restarts the `growing-tree` loop from frame zero via `src/components/ascii/replay-tree.ts`.
+The first-load entrance (`src/components/entrance/`) is the original custom
+ASCII canopy bloom written for this site (it lives in `ascii-bloom.js`, shares
+the `#0B0F0C` forest-ink background, and plays over a staged hero reveal). The
+header's `00 Tree` nav item and the `0` key replay that same intro at any time
+(`replayIntro()` dispatches `INTRO_REPLAY_EVENT`). It is skipped on click, any
+key, or under `prefers-reduced-motion`.
 
 ## Section rhythm
 

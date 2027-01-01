@@ -22,18 +22,20 @@ comfortable and JetBrains Mono is reserved for measurements and code. Panels
 stay rectilinear — small 0.25rem corners, 1px hairlines and flat surfaces — and
 every text pairing clears WCAG AA in both modes.
 
-Living ASCII artwork from [`ascii-magic-art`](./DESIGN.md) gives the page its
-memorable moments: a growing tree in an About specimen plate, a wireframe globe
-beside the map heading, a fern fractal beside the toolbox and a sunrise horizon
-closing the contact section. Pieces play only while in view and hold a still
-frame for `prefers-reduced-motion`.
+The opening moment is the original custom ASCII canopy bloom built for this
+site (`src/components/entrance/ascii-bloom.js`): an interactive 3D ASCII tree
+that grows on first load and can be replayed any time with the `00 Tree` nav
+item or the `0` key. The hero, with Daniel's portrait plate, sits staged behind
+the intro wipe.
 
-There is no blocking entrance animation: the hero, with Daniel's portrait plate,
-is visible immediately. Instead, the `00 Tree` nav item (or pressing `0`) scrolls
-to the About living-canopy plate and replays the detailed dot-halftone tree.
-Motion is used only where it carries information —
-counters that count into view, a pipeline whose stroke draws as it is read, and
-section reveals that settle once — and collapses entirely under
+Living ASCII artwork from [`ascii-magic-art`](./DESIGN.md) adds further accents:
+a wireframe globe beside the map heading, a fern fractal beside the toolbox and
+a sunrise horizon closing the contact section. Pieces play only while in view
+and hold a still frame for `prefers-reduced-motion`.
+
+Motion is used only where it carries information — the intro canopy, counters
+that count into view, a pipeline whose stroke draws as it is read, and section
+reveals that settle once — and collapses entirely under
 `prefers-reduced-motion`.
 
 ## The field map

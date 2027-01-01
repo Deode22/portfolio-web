@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 import type { AsciiSlug } from "@/data/ascii";
@@ -23,11 +23,6 @@ const PIECES: Record<
   AsciiSlug,
   { cols: number; rows: number; load: () => Promise<AsciiPieceModule> }
 > = {
-  "growing-tree": {
-    cols: 90,
-    rows: 36,
-    load: () => import("ascii-magic-art/pieces/growing-tree.js"),
-  },
   "wireframe-globe": {
     cols: 60,
     rows: 30,
@@ -49,10 +44,6 @@ type Props = {
   piece: AsciiSlug;
   /** Accessible name for the artwork. */
   label: string;
-  /** Optional DOM id for the artwork wrapper (scroll targets). */
-  id?: string;
-  /** Window event name that restarts playback from frame zero. */
-  replayEvent?: string;
   /** Force a single ink colour (remaps the piece palette to CSS `color`). */
   mono?: boolean;
   /** Colouring class used for the ink, e.g. `text-moss`. */
@@ -69,8 +60,6 @@ type Props = {
 export function AsciiArt({
   piece,
   label,
-  id,
-  replayEvent,
   mono = false,
   inkClassName = "text-brand-strong",
   look,
@@ -81,14 +70,6 @@ export function AsciiArt({
   const wrapRef = useRef<HTMLDivElement>(null);
   const preRef = useRef<HTMLPreElement>(null);
   const def = PIECES[piece];
-  const [session, setSession] = useState(0);
-
-  useEffect(() => {
-    if (!replayEvent) return;
-    const onReplay = () => setSession((n) => n + 1);
-    window.addEventListener(replayEvent, onReplay);
-    return () => window.removeEventListener(replayEvent, onReplay);
-  }, [replayEvent]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -139,12 +120,11 @@ export function AsciiArt({
       observer.disconnect();
       stop?.();
     };
-  }, [def, look, maxSize, mono, speed, session]);
+  }, [def, look, maxSize, mono, speed]);
 
   return (
     <div
       ref={wrapRef}
-      id={id}
       role="img"
       aria-label={label}
       style={{

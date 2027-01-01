@@ -6,10 +6,12 @@ import { PipelineSection } from "@/components/sections/pipeline-section";
 import { StackSection } from "@/components/sections/stack-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { SiteHeader } from "@/components/site/site-header";
+import { EntranceIntro } from "@/components/entrance/entrance-intro";
 
 export default function HomePage() {
   return (
     <>
+      <EntranceIntro />
       <SiteHeader />
       <main id="main" className="flex flex-1 flex-col">
         <HeroSection />

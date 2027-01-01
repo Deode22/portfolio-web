@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { ArrowDownToLine, ArrowUpRight, Code, Briefcase } from "lucide-react";
 
-import { asciiCopy } from "@/data/ascii";
 import { siteCopy } from "@/data/profile";
 import { sectionMeta } from "@/data/sections";
 import { stats } from "@/data/stats";
@@ -9,8 +8,6 @@ import { highlights } from "@/data/highlights";
 import { assetUrl, resolveAsset } from "@/lib/assets";
 import { Button } from "@/components/ui/button";
 import { AssetImage } from "@/components/ui/asset-image";
-import { AsciiArt } from "@/components/ascii/ascii-art";
-import { TREE_PLATE_ID, TREE_REPLAY_EVENT } from "@/components/ascii/replay-tree";
 import { StatCounter } from "@/components/sections/hero-stat";
 import { HighlightCard } from "@/components/sections/highlight-card";
 
@@ -38,7 +35,11 @@ export function HeroSection() {
 
       <div className="mx-auto w-full max-w-shell px-5 sm:px-6 lg:px-8">
         {/* Console status bar — the hero's counterpart to the section rail. */}
-        <div className="flex items-center gap-4 border-b border-rule py-4">
+        <div
+          data-reveal
+          style={{ transitionDelay: "60ms" }}
+          className="flex items-center gap-4 border-b border-rule py-4"
+        >
           <span className="numeric label-mono text-brand-strong">
             {meta.index}
           </span>
@@ -53,6 +54,8 @@ export function HeroSection() {
           <div className="flex min-w-0 flex-col">
             <h1
               id="hero-heading"
+              data-reveal
+              style={{ transitionDelay: "120ms" }}
               className="headline text-[clamp(2.75rem,9.5vw,6rem)] leading-[0.92] text-foreground"
             >
               {firstName}
@@ -60,19 +63,35 @@ export function HeroSection() {
               <span className="text-brand-strong">{rest.join(" ")}</span>
             </h1>
 
-            <p className="mt-7 max-w-[26ch] font-heading text-lg leading-snug text-foreground whitespace-pre-line md:text-xl">
+            <p
+              data-reveal
+              style={{ transitionDelay: "190ms" }}
+              className="mt-7 max-w-[26ch] font-heading text-lg leading-snug text-foreground whitespace-pre-line md:text-xl"
+            >
               {siteCopy.title}
             </p>
 
-            <p className="prose-body mt-5 text-lg leading-relaxed text-foreground/90 md:text-xl">
+            <p
+              data-reveal
+              style={{ transitionDelay: "250ms" }}
+              className="prose-body mt-5 text-lg leading-relaxed text-foreground/90 md:text-xl"
+            >
               {siteCopy.valueProp}.
             </p>
 
-            <p className="prose-body mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+            <p
+              data-reveal
+              style={{ transitionDelay: "310ms" }}
+              className="prose-body mt-4 text-sm leading-relaxed text-muted-foreground md:text-base"
+            >
               {siteCopy.description}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-3">
+            <div
+              data-reveal
+              style={{ transitionDelay: "370ms" }}
+              className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-3"
+            >
               <Button asChild size="lg">
                 <a href={siteCopy.github} target="_blank" rel="noopener noreferrer">
                   <Code data-icon="inline-start" />
@@ -103,7 +122,11 @@ export function HeroSection() {
 
           {/* Portrait plate. The image slot carries the only real photography
               on the page, so it gets a lifted surface and a hairline edge. */}
-          <div className="lg:justify-self-end">
+          <div
+            data-reveal="clip"
+            style={{ transitionDelay: "220ms" }}
+            className="lg:justify-self-end"
+          >
             <div className="relative aspect-[4/5] w-full max-w-[15rem] overflow-hidden border border-rule bg-surface lg:w-[15rem]">
               <AssetImage
                 path={siteCopy.avatarPath}
@@ -114,7 +137,11 @@ export function HeroSection() {
                 className="bg-surface"
               />
             </div>
-            <p className="numeric label-mono mt-3 text-muted-foreground">
+            <p
+              data-reveal
+              style={{ transitionDelay: "380ms" }}
+              className="numeric label-mono mt-3 text-muted-foreground"
+            >
               {siteCopy.coordinates}
             </p>
           </div>
@@ -123,7 +150,11 @@ export function HeroSection() {
         {/* Instrument readout — three figures on one shared hairline, sized to
             read as evidence rather than as headline decoration. */}
         <Suspense>
-          <div className="border-t border-rule">
+          <div
+            data-reveal
+            style={{ transitionDelay: "440ms" }}
+            className="border-t border-rule"
+          >
             <dl className="grid grid-cols-1 sm:grid-cols-3">
               {stats.map((s, i) => (
                 <StatCounter
@@ -142,33 +173,12 @@ export function HeroSection() {
 
         {/* About feature — the flashcard lives inside About rather than as a
             separate section in the nav. */}
-        <div className="pb-14 pt-10 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-16">
+        <div
+          data-reveal
+          style={{ transitionDelay: "500ms" }}
+          className="pb-14 pt-10 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-16"
+        >
           <div className="flex flex-col gap-6">
-            {/* Living canopy specimen: the ascii-magic tree in a console plate.
-                The "00 Tree" nav item scrolls here and restarts the loop. */}
-            <figure
-              id={TREE_PLATE_ID}
-              className="grid scroll-mt-28 items-center gap-5 border border-rule bg-surface p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_22rem]"
-            >
-              <figcaption className="flex flex-col gap-2">
-                <span className="label-mono text-brand-strong">
-                  {asciiCopy.hero.title}
-                </span>
-                <p className="prose-body text-sm leading-relaxed text-muted-foreground">
-                  {asciiCopy.hero.caption}
-                </p>
-              </figcaption>
-              <div className="border border-rule bg-background p-3">
-                <AsciiArt
-                  piece={asciiCopy.hero.slug}
-                  label={asciiCopy.hero.aria}
-                  look="dots"
-                  replayEvent={TREE_REPLAY_EVENT}
-                  maxSize={6.5}
-                />
-              </div>
-            </figure>
-
             {highlights.map((highlight) => (
               <HighlightCard key={highlight.id} highlight={highlight} />
             ))}

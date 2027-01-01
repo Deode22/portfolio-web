@@ -4,17 +4,17 @@ import { useEffect, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { Code, Briefcase } from "lucide-react";
 
-import { treeReplay } from "@/data/ascii";
+import { entranceCopy } from "@/data/entrance";
 import { siteCopy } from "@/data/profile";
 import { sections } from "@/data/sections";
-import { replayTree } from "@/components/ascii/replay-tree";
+import { replayIntro } from "@/components/entrance/intro-events";
 import { cn } from "@/lib/utils";
 
 /**
  * Sticky console header. The section indices are not decoration: they match
  * the per-section rail, and the nav tracks which section owns the viewport so
- * the index doubles as a position readout. The leading `00 Tree` entry scrolls
- * to the living-canopy plate and restarts its ASCII growth loop.
+ * the index doubles as a position readout. The leading `0` entry replays the
+ * intro bloom and is not part of the scroll-spy set.
  */
 export function SiteHeader() {
   const [activeId, setActiveId] = useState<string>(sections[0].id);
@@ -64,29 +64,13 @@ export function SiteHeader() {
     setActiveId(current);
   });
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== treeReplay.key) return;
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.tagName === "SELECT" ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
-      replayTree();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-rule bg-background">
+      <header
+        data-reveal
+        style={{ transitionDelay: "40ms" }}
+        className="sticky top-0 z-30 border-b border-rule bg-background"
+      >
         <div className="mx-auto flex h-12 w-full max-w-shell items-center gap-6 px-5 sm:px-6 lg:px-8">
           <a
             href="#hero"
@@ -100,16 +84,16 @@ export function SiteHeader() {
               <li>
                 <button
                   type="button"
-                  onClick={replayTree}
-                  aria-label={treeReplay.aria}
-                  aria-keyshortcuts={treeReplay.key}
-                  title={treeReplay.aria}
+                  onClick={replayIntro}
+                  aria-label={entranceCopy.replayAria}
+                  aria-keyshortcuts={entranceCopy.replayKey}
+                  title={entranceCopy.replayAria}
                   className="label-mono pressable flex items-baseline gap-1.5 border-b border-transparent py-1 text-muted-foreground transition-colors duration-fast ease-console hover:border-rule hover:text-foreground focus-visible:text-foreground"
                 >
                   <span className="numeric text-brand-strong">
-                    {treeReplay.index}
+                    {entranceCopy.replayIndex}
                   </span>
-                  {treeReplay.label}
+                  {entranceCopy.replayLabel}
                 </button>
               </li>
               {sections.map((s) => {
@@ -163,6 +147,8 @@ export function SiteHeader() {
       {/* Below `lg` the section index becomes its own scrollable strip rather
           than a second overlay. */}
       <nav
+        data-reveal
+        style={{ transitionDelay: "80ms" }}
         className="sticky top-12 z-30 border-b border-rule bg-background lg:hidden"
         aria-label="Sections"
       >
@@ -170,15 +156,15 @@ export function SiteHeader() {
           <li>
             <button
               type="button"
-              onClick={replayTree}
-              aria-label={treeReplay.aria}
-              aria-keyshortcuts={treeReplay.key}
+              onClick={replayIntro}
+              aria-label={entranceCopy.replayAria}
+              aria-keyshortcuts={entranceCopy.replayKey}
               className="label-mono pressable flex items-baseline gap-1.5 whitespace-nowrap border-b border-transparent px-1.5 py-1.5 text-muted-foreground transition-colors duration-fast ease-console hover:text-foreground focus-visible:text-foreground"
             >
               <span className="numeric text-brand-strong">
-                {treeReplay.index}
+                {entranceCopy.replayIndex}
               </span>
-              {treeReplay.label}
+              {entranceCopy.replayLabel}
             </button>
           </li>
           {sections.map((s) => {

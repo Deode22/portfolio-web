@@ -127,8 +127,9 @@ for portrait, map, images and ASCII frames. No pills and no large radii.
 
 ## Motion
 Calm and smooth. Content settles on an exponential ease-out; living ASCII pieces
-play only while in view and hold a still frame for reduced motion. There is no
-first-load overlay animation.
+play only while in view and hold a still frame for reduced motion. The first-load
+entrance is the original custom ASCII canopy bloom, replayable from `00 Tree` or
+the `0` key, and skipped on interaction or reduced motion.
 
 ## Components
 Primary actions are clay rectangles with cream text and small corners. Cards are
@@ -138,5 +139,5 @@ or small caps in warm sand.
 ## Do's and Don'ts
 Do let the Space Grotesk headings and hairline panels carry the structure, keep
 copy in data files, and use ASCII art as a living accent. Don't reintroduce
-rounded pill cards, soft drop shadows, serif displays, or a blocking intro
-animation.
+rounded pill cards, soft drop shadows or serif displays, and don't replace the
+site's original ASCII canopy intro with a generated tree piece.
