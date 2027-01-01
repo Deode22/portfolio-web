@@ -53,7 +53,7 @@ export function MapBasemapToggle({ value, onValueChange }: Props) {
       }}
       spacing={0}
       aria-label={basemapControlCopy.groupLabel}
-      className="inline-flex items-center gap-0.5! rounded-full! border border-rule-strong/70 bg-background/85 p-1 shadow-soft backdrop-blur-md"
+      className="inline-flex items-center gap-px! rounded-none! border border-rule bg-background/85 p-px shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_12px_28px_-18px_rgba(10,11,10,0.9)] backdrop-blur-md"
     >
       {mapBasemaps.map((basemap) => {
         const Icon = ICONS[basemap.id];
@@ -64,13 +64,13 @@ export function MapBasemapToggle({ value, onValueChange }: Props) {
                 value={basemap.id}
                 aria-label={basemap.label}
                 className={cn(
-                  "group relative isolate h-7! w-7! min-w-0! overflow-hidden rounded-full! bg-transparent p-0!",
+                  "group relative isolate h-7! w-7! min-w-0! overflow-hidden rounded-none! bg-transparent p-0!",
                   "text-muted-foreground transition-colors duration-fast ease-console hover:text-foreground"
                 )}
               >
                 <span
                   aria-hidden
-                  className="absolute inset-0 rounded-full bg-primary opacity-0 transition-opacity duration-fast ease-console group-data-[state=on]:opacity-100"
+                  className="absolute inset-0 bg-primary opacity-0 transition-opacity duration-fast ease-console group-data-[state=on]:opacity-100"
                 />
                 <Icon
                   aria-hidden
@@ -81,7 +81,7 @@ export function MapBasemapToggle({ value, onValueChange }: Props) {
             <TooltipContent
               side="bottom"
               sideOffset={6}
-              className="max-w-56 rounded-xl"
+              className="max-w-56 rounded-none"
             >
               <span className="block font-mono text-[0.625rem] uppercase tracking-[0.16em] opacity-70">
                 {basemap.label}

@@ -437,9 +437,9 @@ export function MapCanvas({ activeLayerId, opacity, onFeatureSelect, onWebGLErro
         <MapBasemapToggle value={basemapId} onValueChange={setBasemapId} />
       </div>
       {degraded ? (
-        <div className="pointer-events-none absolute left-1/2 top-4 z-10 -translate-x-1/2 rounded-full border border-rule-strong bg-card/95 px-4 py-2 text-center font-mono text-xs text-muted-foreground shadow-soft backdrop-blur-sm">
-          <span className="text-brand-strong">Map degraded</span> · tiles may be
-          unreachable
+        <div className="pointer-events-none absolute left-1/2 top-4 z-10 -translate-x-1/2 border border-border bg-card/95 px-3 py-2 text-center font-mono text-xs text-muted-foreground">
+          <span className="text-brand-strong">{"// map degraded"}</span>
+          <br />tiles may be unreachable
         </div>
       ) : null}
     </div>

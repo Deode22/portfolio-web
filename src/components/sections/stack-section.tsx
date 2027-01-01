@@ -8,7 +8,9 @@ import {
 } from "@/components/sections/section-shell";
 
 /**
- * Soft group cards with pill tags: dense enough to scan, calm enough to read.
+ * Ruled rows, one per group. Items sit in a multi-column list rather than a
+ * middot-joined mono string — a twelve-item line is not scannable, and one
+ * long line is not a layout.
  */
 export function StackSection() {
   return (
@@ -25,7 +27,7 @@ export function StackSection() {
             mono
             inkClassName="text-moss"
             maxSize={6.5}
-            className="w-[14rem] opacity-70 transition-opacity duration-base ease-console hover:opacity-100"
+            className="w-[14rem] opacity-80"
           />
           <figcaption className="label-mono mt-2 text-right text-muted-foreground">
             {asciiCopy.stack.title}
@@ -33,22 +35,26 @@ export function StackSection() {
         </figure>
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid gap-px border border-rule bg-rule">
         {skillGroups.map((group) => (
           <section
             key={group.id}
             aria-label={group.label}
-            className="grid gap-x-10 gap-y-4 rounded-2xl border border-rule/80 bg-card/50 p-6 shadow-inset-soft sm:p-7 lg:grid-cols-[13rem_minmax(0,1fr)]"
+            className="grid gap-x-10 gap-y-4 bg-background px-5 py-6 sm:px-7 lg:grid-cols-[13rem_minmax(0,1fr)]"
           >
-            <h3 className="label-mono text-brand-strong lg:pt-1.5">
+            <h3 className="label-mono text-brand-strong lg:pt-1">
               {group.label}
             </h3>
-            <ul className="flex flex-wrap gap-2">
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2 xl:grid-cols-3">
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-full border border-rule bg-background/60 px-3.5 py-1.5 text-sm leading-snug text-foreground/85 transition-colors duration-fast ease-console hover:border-rule-strong hover:text-foreground"
+                  className="flex items-baseline gap-2.5 text-sm leading-snug text-foreground/85"
                 >
+                  <span
+                    aria-hidden
+                    className="h-px w-2 shrink-0 translate-y-[-0.3em] bg-rule-strong"
+                  />
                   {item}
                 </li>
               ))}

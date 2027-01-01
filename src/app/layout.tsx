@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { siteCopy } from "@/data/profile";
 import { assetUrl, resolveAsset } from "@/lib/assets";
@@ -13,11 +13,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-space-grotesk",
   display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -90,12 +89,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("dark h-full antialiased", inter.variable, fraunces.variable, jetbrains.variable)}
+      className={cn("dark h-full antialiased", inter.variable, spaceGrotesk.variable, jetbrains.variable)}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <noscript>
-          <style>{"[data-entrance]{display:none!important}"}</style>
-        </noscript>
         <a
           href="#main"
           className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:bg-brand-strong focus-visible:px-3 focus-visible:py-2 focus-visible:text-brand-strong-foreground"

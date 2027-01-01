@@ -19,7 +19,8 @@ import {
 /**
  * The pipeline is a horizontal flow on desktop and a vertical stack on mobile.
  * The connector line draws itself into view via `pathLength` when the section
- * enters the viewport, and clicking a node surfaces its detail plate.
+ * enters the viewport — the page's second and last authored moment — and
+ * clicking a node surfaces its detail plate.
  *
  * Stays driven by src/data/pipeline.ts — never hard-codes tool / label text.
  */
@@ -55,17 +56,16 @@ export function PipelineSection() {
               y1={40}
               x2={960}
               y2={40}
-              stroke="var(--rule-strong)"
+              stroke="var(--rule)"
               strokeWidth={1}
-              strokeDasharray="2 6"
-              strokeLinecap="round"
+              strokeDasharray="2 4"
             />
             <motion.line
               x1={40}
               y1={40}
               x2={960}
               y2={40}
-              stroke="var(--moss)"
+              stroke="var(--brand-strong)"
               strokeWidth={2}
               strokeLinecap="round"
               initial={{ pathLength: 0 }}
@@ -83,9 +83,9 @@ export function PipelineSection() {
                   <circle
                     cx={x}
                     cy={40}
-                    r={isActive ? 9 : 5.5}
-                    fill={isActive ? "var(--brand-strong)" : "var(--card)"}
-                    stroke={isActive ? "var(--brand-strong)" : "var(--moss)"}
+                    r={isActive ? 9 : 6}
+                    fill={isActive ? "var(--brand-strong)" : "var(--surface)"}
+                    stroke="var(--brand-strong)"
                     strokeWidth={2}
                   />
                 </g>
@@ -93,9 +93,9 @@ export function PipelineSection() {
             })}
           </svg>
 
-          <ul className="grid grid-cols-5 gap-3">
+          <ul className="grid grid-cols-5 gap-px border-t border-rule bg-rule">
             {pipelineNodes.map((n) => (
-              <li key={n.id} className="h-full">
+              <li key={n.id} className="bg-surface">
                 <StageButton
                   index={n.index}
                   label={n.label}
@@ -112,20 +112,20 @@ export function PipelineSection() {
         </div>
 
         {/* Mobile: vertical timeline — same content, one column. */}
-        <ol className="relative flex flex-col gap-3 pl-6 md:hidden">
+        <ol className="relative flex flex-col gap-4 pl-6 md:hidden">
           <span
             aria-hidden
-            className="absolute left-[3px] top-3 bottom-3 w-px bg-rule-strong/70"
+            className="absolute left-[3px] top-2 bottom-2 w-px bg-rule"
           />
           {pipelineNodes.map((n) => (
             <li key={n.id} className="relative">
               <span
                 aria-hidden
                 className={cn(
-                  "absolute -left-6 top-5 size-[7px] rounded-full border",
+                  "absolute -left-6 top-4 size-[7px] rounded-full border",
                   activeId === n.id
                     ? "border-brand-strong bg-brand-strong"
-                    : "border-moss bg-surface"
+                    : "border-brand-strong bg-surface"
                 )}
               />
               <StageButton
@@ -157,7 +157,7 @@ function StageButton({
   label: string;
   tool: string;
   isActive: boolean;
-  /** Desktop only: a 2px sand rule marks the active column. */
+  /** Desktop only: a 2px oxide rule marks the active column. */
   showBar?: boolean;
   onToggle: () => void;
 }) {
@@ -168,17 +168,15 @@ function StageButton({
       aria-pressed={isActive}
       aria-controls="pipeline-readout"
       className={cn(
-        "pressable relative flex h-full w-full flex-col items-start gap-1.5 rounded-2xl border p-4 text-left transition-ui duration-base ease-console",
-        isActive
-          ? "border-brand-strong/60 bg-card shadow-soft"
-          : "border-rule/80 bg-card/40 hover:border-rule-strong/70 hover:bg-card/70",
+        "pressable relative flex h-full w-full flex-col items-start gap-1.5 p-4 text-left transition-colors duration-base ease-console",
+        isActive ? "bg-background" : "hover:bg-background",
         showBar &&
           isActive &&
-          "before:absolute before:inset-x-4 before:top-0 before:h-0.5 before:rounded-full before:bg-brand-strong"
+          "before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-brand-strong"
       )}
     >
       <span className="numeric label-mono text-brand-strong">{index}</span>
-      <span className="font-heading text-[0.95rem] leading-snug text-foreground">
+      <span className="font-heading text-sm leading-snug text-foreground">
         {label}
       </span>
       <span className="font-mono text-[11px] leading-snug text-muted-foreground">
@@ -199,11 +197,11 @@ function Readout({
     <div
       id="pipeline-readout"
       aria-live="polite"
-      className="overflow-hidden rounded-2xl border border-rule/80 bg-card/50 shadow-inset-soft"
+      className="border border-rule bg-background"
     >
       {/* Header is permanent so the plate never reads as an empty card. */}
-      <div className="flex items-center justify-between gap-4 border-b border-rule/70 px-5 py-3">
-        <span className="label-mono text-brand-strong">Readout</span>
+      <div className="flex items-center justify-between gap-4 border-b border-rule px-4 py-2.5 sm:px-5">
+        <span className="label-mono text-brand-strong">{"// readout"}</span>
         <span className="numeric label-mono text-muted-foreground">
           {active ? `stage ${active.index}` : "idle"}
         </span>
@@ -216,13 +214,13 @@ function Readout({
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: reduce ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-3 p-5 sm:p-6"
+            className="flex flex-col gap-3 p-4 sm:p-5"
           >
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h3 className="font-heading text-xl leading-tight text-foreground">
                 {active.label}
               </h3>
-              <p className="font-mono text-sm text-moss">
+              <p className="font-mono text-sm text-brand-strong">
                 {active.tool}
               </p>
             </div>
@@ -230,7 +228,8 @@ function Readout({
               {active.detail}
             </p>
             <p className="font-mono text-xs text-muted-foreground">
-              Example: {active.example}
+              {"// e.g. "}
+              {active.example}
             </p>
           </motion.div>
         ) : (
@@ -240,7 +239,7 @@ function Readout({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.12 }}
-            className="px-5 py-5 text-sm text-muted-foreground sm:px-6"
+            className="px-4 py-5 font-mono text-xs text-muted-foreground sm:px-5"
           >
             Select a stage to read its tooling and a concrete output.
           </motion.p>

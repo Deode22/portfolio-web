@@ -40,6 +40,11 @@ const formatter = new Intl.NumberFormat("en-US");
  * - The formatted number is a Motion transform, so Motion writes the digits
  *   into the DOM directly. Holding them in React state re-rendered this whole
  *   subtree on every frame of the count-up.
+ * - The count-up is an explicit tween rather than a spring. A spring built from
+ *   `duration`/`bounce` settled inside a single frame here, so the figure just
+ *   snapped to its final value and the count-up was never visible. A tween with
+ *   an explicit duration is unambiguous, and `--ease-console` is the curve the
+ *   rest of the page already moves on.
  */
 export function StatCounter({ stat, className }: Props) {
   const reduce = useReducedMotion();
@@ -65,10 +70,7 @@ export function StatCounter({ stat, className }: Props) {
   return (
     <div
       ref={ref}
-      className={cn(
-        "flex flex-col gap-2.5 rounded-2xl border border-rule/80 bg-card/60 p-6 shadow-inset-soft backdrop-blur-sm transition-colors duration-base ease-console hover:border-rule-strong/70",
-        className
-      )}
+      className={cn("flex flex-col gap-2 py-6 sm:px-6 sm:first:pl-0 sm:last:pr-0", className)}
     >
       <dt className="label-mono text-brand-strong">{stat.meta}</dt>
       <dd className="flex flex-col gap-2">
@@ -78,7 +80,7 @@ export function StatCounter({ stat, className }: Props) {
               {stat.prefix}
             </span>
           ) : null}
-          <motion.span className="numeric headline text-[2.4rem] leading-none text-foreground md:text-[2.9rem]">
+          <motion.span className="numeric headline text-[2.25rem] leading-none text-foreground md:text-[2.75rem]">
             {display}
           </motion.span>
           {stat.suffix ? (
@@ -88,7 +90,7 @@ export function StatCounter({ stat, className }: Props) {
           ) : null}
         </span>
         <span className="text-sm leading-snug text-foreground">{stat.label}</span>
-        <span className="font-mono text-xs leading-relaxed text-muted-foreground">
+        <span className="font-mono text-xs leading-snug text-muted-foreground">
           {stat.footnote}
         </span>
       </dd>

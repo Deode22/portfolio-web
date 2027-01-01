@@ -2,10 +2,10 @@
 
 The personal portfolio of Daniel Fernández Villanueva, a geospatial data
 engineer and forestry domain expert. It is a single-page application built on
-Next.js 16 that presents professional work as a living field notebook rather
-than a brochure: deep forest ink, warm bone text, soft rounded panels, organic
-serif headlines and animated ASCII fields, authored in one "Bosque Vivo" art
-direction.
+Next.js 16 that presents professional work as a living field console rather
+than a brochure: deep forest ink, warm bone text, straight hairline panels,
+Space Grotesk headlines and animated ASCII fields, authored in one "Bosque
+Vivo" art direction.
 
 The site carries three interlocking narratives — professional track record,
 selected delivery work, and a live map sandbox of real Earth observation
@@ -14,23 +14,25 @@ copy, metrics, and spatial configuration are never duplicated in markup.
 
 ## Art direction
 
-The visual language is an organic field notebook: deep forest-ink canvas
+The visual language is an organic field console: deep forest-ink canvas
 (`#0B0F0C`), warm bone text (`#ECE8DC`), clay primary actions (`#9A5F37`),
-warm-sand labels (`#D9A373`) and a moss accent (`#93B07E`). Fraunces carries
-the headings with an editorial softness, Inter keeps body copy comfortable and
-JetBrains Mono is reserved for measurements and code. Surfaces are softly
-rounded with layered shadows and quiet green-tinted hairlines; every text
-pairing clears WCAG AA in both modes.
+warm-sand labels (`#D9A373`) and a moss accent (`#93B07E`). Space Grotesk
+carries the headings and straight console voice, Inter keeps body copy
+comfortable and JetBrains Mono is reserved for measurements and code. Panels
+stay rectilinear — small 0.25rem corners, 1px hairlines and flat surfaces — and
+every text pairing clears WCAG AA in both modes.
 
 Living ASCII artwork from [`ascii-magic-art`](./DESIGN.md) gives the page its
-memorable moments: a growing tree in the hero specimen card, a wireframe globe
+memorable moments: a growing tree in an About specimen plate, a wireframe globe
 beside the map heading, a fern fractal beside the toolbox and a sunrise horizon
 closing the contact section. Pieces play only while in view and hold a still
 frame for `prefers-reduced-motion`.
 
-Motion is used only where it carries information — counters that count into
-view, a pipeline whose stroke draws as it is read, and section reveals that
-settle once — and collapses entirely under `prefers-reduced-motion`.
+There is no blocking entrance animation: the hero, with Daniel's portrait plate,
+is visible immediately. Motion is used only where it carries information —
+counters that count into view, a pipeline whose stroke draws as it is read, and
+section reveals that settle once — and collapses entirely under
+`prefers-reduced-motion`.
 
 ## The field map
 

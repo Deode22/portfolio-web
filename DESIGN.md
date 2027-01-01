@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Bosque Vivo
-description: An organic, calm field-notebook interface for a forestry and geospatial engineer. Deep forest ink, warm bone text, clay and sage accents, soft paper-like surfaces and living ASCII fields.
+description: An organic, calm field console for a forestry and geospatial engineer. Deep forest ink, warm bone text, clay and sage accents, straight hairline panels and living ASCII fields.
 colors:
   canvas: "#0B0F0C"
   surface: "#141C16"
@@ -23,17 +23,17 @@ colors:
   error-light: "#A33B28"
 typography:
   display-lg:
-    fontFamily: Fraunces
+    fontFamily: Space Grotesk
     fontSize: 64px
     fontWeight: 500
-    lineHeight: 0.95
+    lineHeight: 0.92
     letterSpacing: -0.02em
   headline-md:
-    fontFamily: Fraunces
+    fontFamily: Space Grotesk
     fontSize: 36px
     fontWeight: 500
-    lineHeight: 1.08
-    letterSpacing: -0.015em
+    lineHeight: 1.06
+    letterSpacing: -0.02em
   body-md:
     fontFamily: Inter
     fontSize: 16px
@@ -44,17 +44,17 @@ typography:
     fontSize: 11px
     fontWeight: 500
     lineHeight: 1.2
-    letterSpacing: 0.14em
+    letterSpacing: 0.16em
   code:
     fontFamily: JetBrains Mono
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.5
 rounded:
-  sm: 6px
-  md: 12px
-  lg: 20px
-  xl: 28px
+  sm: 2px
+  md: 4px
+  lg: 8px
+  xl: 12px
   full: 999px
 spacing:
   sm: 8px
@@ -65,18 +65,18 @@ motion:
     duration: 120ms
     timingFunction: ease-out
   base:
-    duration: 200ms
+    duration: 180ms
     timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
   slow:
-    duration: 420ms
+    duration: 320ms
     timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    rounded: 999px
+    rounded: "{rounded.md}"
     height: 44px
-    padding: 0 22px
+    padding: 0 24px
     shadow: none
   input:
     height: 40px
@@ -84,21 +84,22 @@ components:
     rounded: "{rounded.md}"
   card:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
     padding: 24px
-    shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 18px 40px -24px rgba(0, 0, 0, 0.55)
+    shadow: none
     borderWidth: 1px
     borderColor: "{colors.hairline}"
   badge:
-    rounded: 999px
+    rounded: "{rounded.md}"
     padding: 3px 11px
 ---
 
 ## Overview
-Bosque Vivo is a field notebook that came alive: calm, organic and professional.
-It keeps the forestry-science clarity of the previous console identity, but trades
-harsh hairlines and mono noise for soft rounded panels, generous space, warm serif
-headlines and living ASCII fields rendered with the ascii-magic-art library.
+Bosque Vivo keeps the forestry-science clarity of a field console: straight
+hairline panels, small corners, mono labels and Space Grotesk headlines, warmed
+by deep forest ink, bone text and clay/sage accents. Living ASCII artwork from
+the ascii-magic-art library gives the page its memorable moments without
+softening the rectilinear instrument language.
 
 ## Colors
 Deep forest ink canvas, warm bone ink, clay primary actions and a sage moss tint
@@ -106,33 +107,36 @@ used for gradients and living artwork. Muted text stays AA on both canvas and
 surface. Line colour is a quiet green-tinted hairline, never pure grey.
 
 ## Typography
-Fraunces gives headings an organic, editorial warmth. Inter carries body copy and
-UI at a comfortable measure. JetBrains Mono is reserved for measurements, data
-and the small technical annotations where it does real work.
+Space Grotesk gives headings the straight technical voice of the console. Inter
+carries body copy and UI at a comfortable measure. JetBrains Mono is reserved
+for measurements, data and small technical annotations.
 
 ## Layout
-One 80rem shell, a calm left rail for section labels, generous vertical rhythm
-and softer bands. Density varies: a wide hero, a dense map workbench, quiet
-lists, then an open closing horizon.
+One 80rem shell, a calm left rail with a vertical hairline for section labels,
+straight 1px ruled panels and generous vertical rhythm. Density varies: a wide
+hero, a dense map workbench, quiet lists, then an open closing horizon.
 
 ## Elevation & Depth
-Depth comes from soft layered shadows plus one-step surface changes. Borders
-are hairline and low contrast; hover lifts are subtle and never hard-offset.
+Flat console depth: surfaces step from background to surface to card, separated
+by 1px hairlines. No soft card shadows or large rounded corners; hover states
+are subtle colour and border shifts.
 
 ## Shapes
-Rounded, organic corners: 12px controls, 20px cards, 28px feature panels and
-pill buttons. Images and map surfaces share the same radius family.
+Straight and restrained: 2–4px corners on buttons and controls, square plates
+for portrait, map, images and ASCII frames. No pills and no large radii.
 
 ## Motion
 Calm and smooth. Content settles on an exponential ease-out; living ASCII pieces
-play only while in view and hold a still frame for reduced motion.
+play only while in view and hold a still frame for reduced motion. There is no
+first-load overlay animation.
 
 ## Components
-Primary actions are clay pills with cream text. Cards are forest-green surfaces
-with hairline borders and soft shadows. Labels are quiet mono or small caps in
-warm sand, not loud console prefixes.
+Primary actions are clay rectangles with cream text and small corners. Cards are
+forest-green surfaces with hairline borders and no shadow. Labels are quiet mono
+or small caps in warm sand.
 
 ## Do's and Don'ts
-Do let the serif headings lead, keep copy in data files, and use ASCII art as a
-living accent. Don't reintroduce "//" console noise, stacked hairlines, pure
-black, or hard offset shadows.
+Do let the Space Grotesk headings and hairline panels carry the structure, keep
+copy in data files, and use ASCII art as a living accent. Don't reintroduce
+rounded pill cards, soft drop shadows, serif displays, or a blocking intro
+animation.

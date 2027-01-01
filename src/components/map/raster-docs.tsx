@@ -49,8 +49,8 @@ export function RasterDocs({ layerId }: { layerId: string }) {
   const lines = docs.snippet.split("\n");
 
   return (
-    <div className="rounded-2xl border border-rule/80 bg-card/50 p-5 shadow-inset-soft">
-      <span className="label-mono text-brand-strong">Methodology</span>
+    <div className="border border-rule bg-background p-4">
+      <span className="label-mono text-brand-strong">{"// methodology"}</span>
       <Accordion type="multiple" className="mt-2">
         <AccordionItem value="methodology">
           <AccordionTrigger className="py-2 font-mono text-xs uppercase tracking-wide text-muted-foreground hover:no-underline hover:text-foreground">
@@ -75,7 +75,7 @@ export function RasterDocs({ layerId }: { layerId: string }) {
             {docs.snippetTitle}
           </AccordionTrigger>
           <AccordionContent className="pb-0">
-            <div className="flex items-center justify-between gap-2 rounded-t-xl border border-rule/80 border-b-0 bg-surface px-3 py-2">
+            <div className="flex items-center justify-between gap-2 border border-rule border-b-0 bg-surface px-2 py-1.5">
               <span className="label-mono text-muted-foreground">
                 {docs.snippetLabel}
               </span>
@@ -103,7 +103,7 @@ export function RasterDocs({ layerId }: { layerId: string }) {
               in a highlighter. Non-breaking spaces keep blank lines from
               collapsing.
             */}
-            <pre className="max-h-64 overflow-auto rounded-b-xl border border-rule/80 bg-background p-4 font-mono text-[0.625rem] leading-relaxed">
+            <pre className="max-h-64 overflow-auto border border-rule bg-background p-3 font-mono text-[0.625rem] leading-relaxed">
               <code>
                 {lines.map((line, i) => (
                   <span

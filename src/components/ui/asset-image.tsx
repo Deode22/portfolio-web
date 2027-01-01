@@ -86,7 +86,7 @@ export function AssetImage({
         className
       )}
     >
-      <span className="label-mono">No preview</span>
+      <span className="label-mono">{"// no preview"}</span>
       <span className="font-mono text-[10px] leading-tight tracking-wide break-all opacity-70">
         {key}
       </span>

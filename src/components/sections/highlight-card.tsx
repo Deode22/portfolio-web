@@ -5,9 +5,9 @@ import { AssetImage } from "@/components/ui/asset-image";
 import type { Highlight, HighlightLink } from "@/data/highlights";
 
 /**
- * Featured flashcard used inside the About section. One soft rounded panel
- * carries the release, with a single map-sheet plate beside it. No rail, no
- * index, no badges or spec lists.
+ * Featured flashcard used inside the About section. Deliberately not a
+ * SectionShell: one bold, ruled card (with a second plate peeking behind it)
+ * carries the release. No rail, no index, no badges or spec lists.
  */
 
 const LINK_ICONS: Record<NonNullable<HighlightLink["icon"]>, LucideIcon> = {
@@ -21,13 +21,13 @@ export function HighlightCard({ highlight }: { highlight: Highlight }) {
   const PrimaryIcon = primary?.icon ? LINK_ICONS[primary.icon] : null;
 
   return (
-    <div className="relative isolate">
+    <div className="relative">
       <div
         aria-hidden
-        className="absolute -inset-3 -z-10 rounded-[2.6rem] bg-gradient-to-br from-primary/12 via-transparent to-moss/15 blur-2xl"
+        className="absolute inset-0 translate-x-2 translate-y-2 border border-rule bg-surface sm:translate-x-3 sm:translate-y-3"
       />
-      <article className="relative grid overflow-hidden rounded-[2rem] border border-rule-strong/60 bg-card shadow-lift lg:grid-cols-[minmax(0,1fr)_27rem]">
-        <div className="flex min-w-0 flex-col justify-center gap-5 p-7 sm:p-10 lg:p-12">
+      <article className="relative grid overflow-hidden border border-rule-strong border-t-2 border-t-brand-strong bg-surface lg:grid-cols-[minmax(0,1fr)_27rem]">
+        <div className="flex min-w-0 flex-col justify-center gap-5 p-6 sm:p-9 lg:p-10">
           <div className="flex flex-col gap-2.5">
             <h2 className="headline text-[clamp(2.5rem,5.5vw,4rem)] leading-[0.95] text-foreground">
               {highlight.title}
@@ -63,7 +63,7 @@ export function HighlightCard({ highlight }: { highlight: Highlight }) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pressable group/link inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground underline decoration-rule-strong underline-offset-4 transition-colors duration-fast ease-console hover:text-brand-strong hover:decoration-brand-strong focus-visible:text-brand-strong"
+                  className="pressable group/link inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground underline decoration-rule underline-offset-4 transition-colors duration-fast ease-console hover:text-brand-strong hover:decoration-brand-strong focus-visible:text-brand-strong"
                 >
                   {link.label}
                   <ArrowUpRight
@@ -75,8 +75,8 @@ export function HighlightCard({ highlight }: { highlight: Highlight }) {
             </div>
 
             {highlight.install ? (
-              <code className="rounded-full border border-rule bg-background/70 px-3 py-1.5 font-mono text-xs text-muted-foreground">
-                <span aria-hidden className="text-moss">
+              <code className="font-mono text-xs text-muted-foreground">
+                <span aria-hidden className="text-brand-strong">
                   $
                 </span>{" "}
                 {highlight.install}
@@ -85,8 +85,8 @@ export function HighlightCard({ highlight }: { highlight: Highlight }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-center border-t border-rule/70 bg-surface/60 p-5 sm:p-7 lg:border-l lg:border-t-0">
-          <div className="relative aspect-[1600/1131] w-full overflow-hidden rounded-2xl border border-rule bg-background shadow-soft">
+        <div className="flex items-center justify-center border-t border-rule bg-background p-5 sm:p-6 lg:border-l lg:border-t-0">
+          <div className="relative aspect-[1600/1131] w-full overflow-hidden border border-rule bg-background">
             <AssetImage
               path={highlight.image.src}
               alt={highlight.image.alt}
