@@ -14,8 +14,8 @@ import {
  */
 export function MapLegend({ layer }: { layer: MapLayer }) {
   return (
-    <div className="border border-rule bg-background p-4">
-      <span className="label-mono text-brand-strong">{"// legend"}</span>
+    <div className="rounded-2xl border border-rule/80 bg-card/50 p-5 shadow-inset-soft">
+      <span className="label-mono text-brand-strong">Legend</span>
       {layer.kind === "raster" ? (
         <RasterLegend layer={layer} />
       ) : (
@@ -35,7 +35,7 @@ function VectorLegend({ layer }: { layer: Extract<MapLayer, { kind: "vector" }> 
             aria-hidden
             className={
               entry.swatch === "block"
-                ? "inline-block size-3 border border-brand-strong bg-primary"
+                ? "inline-block size-3 rounded-sm border border-brand-strong bg-primary"
                 : entry.swatch === "dot"
                   ? "inline-block size-3 rounded-full border border-brand-strong bg-background"
                   : "inline-block h-0 w-4 border-t-2 border-brand-strong"
@@ -68,7 +68,7 @@ function RasterLegend({ layer }: { layer: RasterMapLayer }) {
             <li key={c.value} className="flex items-center gap-2.5">
               <span
                 aria-hidden
-                className="inline-block size-3 shrink-0 border border-rule"
+                className="inline-block size-3 shrink-0 rounded-sm border border-rule"
                 style={{ backgroundColor: c.hex }}
               />
               <span className="numeric tabular-nums text-foreground">{c.value}</span>
@@ -92,7 +92,7 @@ function RasterLegend({ layer }: { layer: RasterMapLayer }) {
   return (
     <>
       <div
-        className="mt-3 h-3 w-full border border-rule"
+        className="mt-3 h-2.5 w-full rounded-full border border-rule"
         style={{ backgroundImage: `linear-gradient(90deg, ${gradient})` }}
         role="img"
         aria-label={`Colour ramp from ${image.min} to ${image.max}${unit}`}
@@ -103,7 +103,7 @@ function RasterLegend({ layer }: { layer: RasterMapLayer }) {
         offsets come pre-computed from the build script rather than being
         guessed here.
       */}
-      <div className="relative mt-1 h-4 font-mono text-[0.625rem] text-muted-foreground">
+      <div className="relative mt-1.5 h-4 font-mono text-[0.625rem] text-muted-foreground">
         {image.ticks.map((tick) => (
           <span
             key={tick.value}
@@ -147,10 +147,10 @@ export function MapOpacityControl({
   const id = `${layer.id}-overlay-opacity`;
 
   return (
-    <div className="border border-rule bg-background p-4">
+    <div className="rounded-2xl border border-rule/80 bg-card/50 p-5 shadow-inset-soft">
       <div className="flex items-baseline justify-between gap-3">
         <Label htmlFor={id} className="label-mono text-brand-strong">
-          {"// overlay opacity"}
+          Overlay opacity
         </Label>
         <span className="numeric font-mono text-xs text-foreground">
           {Math.round(value * 100)}%
@@ -158,7 +158,7 @@ export function MapOpacityControl({
       </div>
       <Slider
         id={id}
-        className="mt-3"
+        className="mt-4"
         min={0}
         max={100}
         step={1}
@@ -168,7 +168,7 @@ export function MapOpacityControl({
           if (typeof v === "number") onChange(v / 100);
         }}
       />
-      <div className="mt-2 flex justify-between font-mono text-[0.625rem] text-muted-foreground">
+      <div className="mt-2.5 flex justify-between font-mono text-[0.625rem] text-muted-foreground">
         <span>imagery only</span>
         <span>full colour</span>
       </div>

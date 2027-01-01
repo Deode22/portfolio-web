@@ -1,18 +1,18 @@
 import { Suspense } from "react";
-import { ArrowDownToLine, ArrowUpRight, Code, Briefcase } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Code, Briefcase, MapPin } from "lucide-react";
 
+import { asciiCopy } from "@/data/ascii";
 import { siteCopy } from "@/data/profile";
-import { sectionMeta } from "@/data/sections";
 import { stats } from "@/data/stats";
 import { highlights } from "@/data/highlights";
 import { assetUrl, resolveAsset } from "@/lib/assets";
 import { Button } from "@/components/ui/button";
 import { AssetImage } from "@/components/ui/asset-image";
+import { AsciiArt } from "@/components/ascii/ascii-art";
 import { StatCounter } from "@/components/sections/hero-stat";
 import { HighlightCard } from "@/components/sections/highlight-card";
 
 export function HeroSection() {
-  const meta = sectionMeta("hero");
   /**
    * Resolved by preferred filename, then by kind. A zero-byte PDF does not
    * count, so an empty placeholder file can never put a live download link on
@@ -26,47 +26,33 @@ export function HeroSection() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="skip-target relative isolate overflow-hidden border-b border-rule bg-background"
+      className="skip-target relative isolate overflow-hidden border-b border-rule/60"
     >
-      {/* The page's one authored ambient moment: light bleeding off the top
-          edge of the console face, over a hairline column grid. */}
-      <div aria-hidden className="phosphor-bleed absolute inset-0 -z-10" />
-      <div aria-hidden className="rule-grid absolute inset-0 -z-10 opacity-45" />
+      {/* Soft living mist behind the opening: moss above, clay below. */}
+      <div aria-hidden className="mist-moss absolute inset-0 -z-10 opacity-80" />
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 -z-10 h-64 bg-gradient-to-t from-background to-transparent"
+      />
 
       <div className="mx-auto w-full max-w-shell px-5 sm:px-6 lg:px-8">
-        {/* Console status bar — the hero's counterpart to the section rail. */}
-        <div
-          data-reveal
-          style={{ transitionDelay: "60ms" }}
-          className="flex items-center gap-4 border-b border-rule py-4"
-        >
-          <span className="numeric label-mono text-brand-strong">
-            {meta.index}
-          </span>
-          <span className="label-mono text-muted-foreground">{meta.label}</span>
-          <span aria-hidden className="h-px flex-1 bg-rule" />
-          <span className="label-mono text-muted-foreground">
-            {siteCopy.locationShort}
-          </span>
-        </div>
-
-        <div className="grid gap-x-12 gap-y-10 pb-14 pt-12 sm:pb-16 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-start lg:gap-y-0 lg:pb-20 lg:pt-20">
+        <div className="grid gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16 lg:pb-24 lg:pt-24">
           <div className="flex min-w-0 flex-col">
             <h1
               id="hero-heading"
               data-reveal
               style={{ transitionDelay: "120ms" }}
-              className="headline text-[clamp(2.75rem,9.5vw,6rem)] leading-[0.92] text-foreground"
+              className="headline text-[clamp(2.9rem,8.5vw,5.75rem)] leading-[0.94] text-foreground"
             >
               {firstName}
               <br />
-              <span className="text-brand-strong">{rest.join(" ")}</span>
+              <span className="text-brand-strong italic">{rest.join(" ")}</span>
             </h1>
 
             <p
               data-reveal
               style={{ transitionDelay: "190ms" }}
-              className="mt-7 max-w-[26ch] font-heading text-lg leading-snug text-foreground whitespace-pre-line md:text-xl"
+              className="mt-7 max-w-[26ch] font-heading text-xl leading-snug text-foreground whitespace-pre-line md:text-2xl"
             >
               {siteCopy.title}
             </p>
@@ -74,7 +60,7 @@ export function HeroSection() {
             <p
               data-reveal
               style={{ transitionDelay: "250ms" }}
-              className="prose-body mt-5 text-lg leading-relaxed text-foreground/90 md:text-xl"
+              className="prose-body mt-6 text-lg leading-relaxed text-foreground/90 md:text-xl"
             >
               {siteCopy.valueProp}.
             </p>
@@ -90,7 +76,7 @@ export function HeroSection() {
             <div
               data-reveal
               style={{ transitionDelay: "370ms" }}
-              className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-3"
+              className="mt-9 flex flex-wrap items-center gap-3"
             >
               <Button asChild size="lg">
                 <a href={siteCopy.github} target="_blank" rel="noopener noreferrer">
@@ -118,65 +104,96 @@ export function HeroSection() {
                 </Button>
               ) : null}
             </div>
+
+            <div
+              data-reveal
+              style={{ transitionDelay: "430ms" }}
+              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-muted-foreground"
+            >
+              <span className="label-mono inline-flex items-center gap-2">
+                <MapPin className="size-3.5 text-moss" aria-hidden />
+                {siteCopy.locationShort}
+              </span>
+              <span aria-hidden className="hidden h-px w-6 bg-rule-strong sm:block" />
+              <span className="numeric label-mono">{siteCopy.coordinates}</span>
+            </div>
           </div>
 
-          {/* Portrait plate. The image slot carries the only real photography
-              on the page, so it gets a lifted surface and a hairline edge. */}
+          {/* Living specimen card: the ascii-magic tree grows through the
+              seasons beside the portrait, echoing the entrance bloom. */}
           <div
             data-reveal="clip"
             style={{ transitionDelay: "220ms" }}
-            className="lg:justify-self-end"
+            className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none lg:justify-self-end"
           >
-            <div className="relative aspect-[4/5] w-full max-w-[15rem] overflow-hidden border border-rule bg-surface lg:w-[15rem]">
-              <AssetImage
-                path={siteCopy.avatarPath}
-                alt={`${siteCopy.name}, ${siteCopy.title}`}
-                fill
-                preload
-                sizes="(max-width: 1024px) 15rem, 15rem"
-                className="bg-surface"
-              />
-            </div>
-            <p
-              data-reveal
-              style={{ transitionDelay: "380ms" }}
-              className="numeric label-mono mt-3 text-muted-foreground"
-            >
-              {siteCopy.coordinates}
-            </p>
+            <div
+              aria-hidden
+              className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-moss/20 via-transparent to-primary/25 blur-2xl"
+            />
+            <figure className="relative overflow-hidden rounded-[2rem] border border-rule-strong/70 bg-card/80 p-4 shadow-lift backdrop-blur-sm sm:p-5">
+              <div className="relative overflow-hidden rounded-[1.4rem] border border-rule bg-background/85">
+                <div
+                  aria-hidden
+                  className="mist-clay pointer-events-none absolute inset-0 opacity-70"
+                />
+                <AsciiArt
+                  piece={asciiCopy.hero.slug}
+                  label={asciiCopy.hero.aria}
+                  maxSize={8}
+                  className="relative px-2 py-4 sm:px-4"
+                />
+              </div>
+
+              <figcaption className="mt-4 flex flex-col gap-3 px-1 pb-1">
+                <div className="flex items-center gap-3">
+                  <span className="relative size-11 shrink-0 overflow-hidden rounded-full border border-rule-strong bg-surface">
+                    <AssetImage
+                      path={siteCopy.avatarPath}
+                      alt={`${siteCopy.name}, ${siteCopy.title}`}
+                      fill
+                      preload
+                      sizes="44px"
+                      className="bg-surface"
+                    />
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="font-heading text-lg leading-tight text-foreground">
+                      {asciiCopy.hero.title}
+                    </span>
+                    <span className="label-mono mt-1 text-moss">
+                      {siteCopy.locationShort}
+                    </span>
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {asciiCopy.hero.caption}
+                </p>
+              </figcaption>
+            </figure>
           </div>
         </div>
 
-        {/* Instrument readout — three figures on one shared hairline, sized to
-            read as evidence rather than as headline decoration. */}
+        {/* Instrument readout — three measured figures on soft cards. */}
         <Suspense>
           <div
             data-reveal
-            style={{ transitionDelay: "440ms" }}
-            className="border-t border-rule"
+            style={{ transitionDelay: "500ms" }}
+            className="border-t border-rule/60 pt-8"
           >
-            <dl className="grid grid-cols-1 sm:grid-cols-3">
-              {stats.map((s, i) => (
-                <StatCounter
-                  key={s.id}
-                  stat={s}
-                  className={
-                    i > 0
-                      ? "border-t border-rule sm:border-t-0 sm:border-l"
-                      : undefined
-                  }
-                />
+            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {stats.map((s) => (
+                <StatCounter key={s.id} stat={s} />
               ))}
             </dl>
           </div>
         </Suspense>
 
-        {/* About feature — the flashcard lives inside About rather than as a
-            separate section in the nav. */}
+        {/* About feature — the CartoCanvas flashcard lives inside About
+            rather than as a separate section in the nav. */}
         <div
           data-reveal
-          style={{ transitionDelay: "500ms" }}
-          className="pb-14 pt-10 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-16"
+          style={{ transitionDelay: "560ms" }}
+          className="pb-16 pt-12 sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-20"
         >
           <div className="flex flex-col gap-6">
             {highlights.map((highlight) => (

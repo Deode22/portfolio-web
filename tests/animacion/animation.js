@@ -4,7 +4,7 @@ const ctx = canvas.getContext("2d");
 const glowCanvas = document.createElement("canvas");
 const glowCtx = glowCanvas.getContext("2d");
 
-const BG = "#0A0B0A";
+const BG = "#0B0F0C";
 const FONT_STACK = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
 const FONT_WEIGHT = 600;
 const REDUCED = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -621,7 +621,7 @@ function resize() {
   bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.47, 0, W * 0.5, H * 0.47, Math.hypot(W, H) * 0.62);
   bgGrad.addColorStop(0, "#231c15");
   bgGrad.addColorStop(0.5, "#13110e");
-  bgGrad.addColorStop(1, "#0a0b0a");
+  bgGrad.addColorStop(1, "#0b0f0c");
 
   radius = Math.max(48, Math.min(W, H) * 0.08);
   tree = buildTree3D(seed);

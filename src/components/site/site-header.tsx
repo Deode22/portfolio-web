@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
-import { Code, Briefcase } from "lucide-react";
+import { Code, Briefcase, Sprout } from "lucide-react";
 
 import { entranceCopy } from "@/data/entrance";
 import { siteCopy } from "@/data/profile";
@@ -11,10 +11,10 @@ import { replayIntro } from "@/components/entrance/intro-events";
 import { cn } from "@/lib/utils";
 
 /**
- * Sticky console header. The section indices are not decoration: they match
- * the per-section rail, and the nav tracks which section owns the viewport so
- * the index doubles as a position readout. The leading `0` entry replays the
- * intro bloom and is not part of the scroll-spy set.
+ * Sticky field-notebook header. The section indices are not decoration: they
+ * match the per-section rail, and the nav tracks which section owns the
+ * viewport so the index doubles as a position readout. The leading `00` entry
+ * replays the intro bloom and is not part of the scroll-spy set.
  */
 export function SiteHeader() {
   const [activeId, setActiveId] = useState<string>(sections[0].id);
@@ -69,18 +69,23 @@ export function SiteHeader() {
       <header
         data-reveal
         style={{ transitionDelay: "40ms" }}
-        className="sticky top-0 z-30 border-b border-rule bg-background"
+        className="sticky top-0 z-30 border-b border-rule/60 bg-background/75 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
       >
-        <div className="mx-auto flex h-12 w-full max-w-shell items-center gap-6 px-5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 w-full max-w-shell items-center gap-6 px-5 sm:px-6 lg:px-8">
           <a
             href="#hero"
-            className="label-mono pressable shrink-0 text-foreground transition-colors duration-fast ease-console hover:text-brand-strong focus-visible:text-brand-strong"
+            className="pressable group inline-flex shrink-0 items-center gap-2.5 rounded-full text-foreground transition-colors duration-fast ease-console hover:text-brand-strong focus-visible:text-brand-strong"
           >
-            DFV<span className="text-brand-strong">.field</span>
+            <span className="flex size-8 items-center justify-center rounded-full border border-moss/30 bg-moss/12 text-moss transition-colors duration-fast ease-console group-hover:border-moss/50">
+              <Sprout className="size-4" aria-hidden />
+            </span>
+            <span className="label-mono">
+              DFV<span className="text-brand-strong">.field</span>
+            </span>
           </a>
 
           <nav className="ml-auto hidden lg:block" aria-label="Sections">
-            <ul className="flex items-center gap-5">
+            <ul className="flex items-center gap-1">
               <li>
                 <button
                   type="button"
@@ -88,7 +93,7 @@ export function SiteHeader() {
                   aria-label={entranceCopy.replayAria}
                   aria-keyshortcuts={entranceCopy.replayKey}
                   title={entranceCopy.replayAria}
-                  className="label-mono pressable flex items-baseline gap-1.5 border-b border-transparent py-1 text-muted-foreground transition-colors duration-fast ease-console hover:border-rule hover:text-foreground focus-visible:text-foreground"
+                  className="label-mono pressable group inline-flex items-baseline gap-1.5 rounded-full px-3 py-2 text-muted-foreground transition-colors duration-fast ease-console hover:bg-accent hover:text-foreground focus-visible:text-foreground"
                 >
                   <span className="numeric text-brand-strong">
                     {entranceCopy.replayIndex}
@@ -104,10 +109,10 @@ export function SiteHeader() {
                       href={`#${s.id}`}
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
-                        "label-mono pressable flex items-baseline gap-1.5 border-b py-1 transition-colors duration-fast ease-console",
+                        "label-mono pressable inline-flex items-baseline gap-1.5 rounded-full px-3 py-2 transition-colors duration-fast ease-console",
                         isActive
-                          ? "border-brand-strong text-foreground"
-                          : "border-transparent text-muted-foreground hover:border-rule hover:text-foreground"
+                          ? "bg-accent text-foreground"
+                          : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                       )}
                     >
                       <span className="numeric text-brand-strong">
@@ -121,13 +126,16 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <nav className="ml-auto flex items-center gap-1 lg:ml-0" aria-label="Social">
+          <nav
+            className="ml-auto flex items-center gap-1.5 lg:ml-0"
+            aria-label="Social"
+          >
             <a
               href={siteCopy.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="pressable rounded-sm p-1.5 text-muted-foreground transition-colors duration-fast ease-console hover:bg-accent hover:text-foreground focus-visible:text-foreground"
+              className="pressable inline-flex size-9 items-center justify-center rounded-full border border-rule/70 bg-card/50 text-muted-foreground transition-colors duration-fast ease-console hover:border-brand-strong/50 hover:text-foreground focus-visible:text-foreground"
             >
               <Code className="size-4" aria-hidden />
             </a>
@@ -136,7 +144,7 @@ export function SiteHeader() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="pressable rounded-sm p-1.5 text-muted-foreground transition-colors duration-fast ease-console hover:bg-accent hover:text-foreground focus-visible:text-foreground"
+              className="pressable inline-flex size-9 items-center justify-center rounded-full border border-rule/70 bg-card/50 text-muted-foreground transition-colors duration-fast ease-console hover:border-brand-strong/50 hover:text-foreground focus-visible:text-foreground"
             >
               <Briefcase className="size-4" aria-hidden />
             </a>
@@ -149,17 +157,17 @@ export function SiteHeader() {
       <nav
         data-reveal
         style={{ transitionDelay: "80ms" }}
-        className="sticky top-12 z-30 border-b border-rule bg-background lg:hidden"
+        className="sticky top-16 z-30 border-b border-rule/60 bg-background/80 backdrop-blur-xl lg:hidden"
         aria-label="Sections"
       >
-        <ul className="mx-auto flex w-full max-w-shell items-center gap-1 overflow-x-auto px-5 py-1.5 sm:px-6 lg:px-8">
+        <ul className="mx-auto flex w-full max-w-shell items-center gap-1 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden">
           <li>
             <button
               type="button"
               onClick={replayIntro}
               aria-label={entranceCopy.replayAria}
               aria-keyshortcuts={entranceCopy.replayKey}
-              className="label-mono pressable flex items-baseline gap-1.5 whitespace-nowrap border-b border-transparent px-1.5 py-1.5 text-muted-foreground transition-colors duration-fast ease-console hover:text-foreground focus-visible:text-foreground"
+              className="label-mono pressable flex items-baseline gap-1.5 rounded-full px-2.5 py-1.5 whitespace-nowrap text-muted-foreground transition-colors duration-fast ease-console hover:bg-accent hover:text-foreground focus-visible:text-foreground"
             >
               <span className="numeric text-brand-strong">
                 {entranceCopy.replayIndex}
@@ -175,10 +183,10 @@ export function SiteHeader() {
                   href={`#${s.id}`}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "label-mono pressable flex items-baseline gap-1.5 whitespace-nowrap border-b px-1.5 py-1.5 transition-colors duration-fast ease-console",
+                    "label-mono pressable flex items-baseline gap-1.5 rounded-full px-2.5 py-1.5 whitespace-nowrap transition-colors duration-fast ease-console",
                     isActive
-                      ? "border-brand-strong text-foreground"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
+                      ? "bg-accent text-foreground"
+                      : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   )}
                 >
                   <span className="numeric text-brand-strong">{s.index}</span>

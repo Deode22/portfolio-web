@@ -23,8 +23,10 @@ src/
 │   │                    map-sandbox (orchestrator), map-canvas (MapLibre),
 │   │                    map-layer-toggle (ToggleGroup), map-feature-panel,
 │   │                    feature-table (no-WebGL fallback)
+│   ├── ascii/           ascii-art.tsx — canvas wrapper around ascii-magic-art
 │   └── ui/              shadcn primitives + AssetImage
-├── data/                typed copy and config (projects, skills, stats…)
+├── data/                typed copy and config (projects, skills, stats,
+│                        ascii artwork copy…)
 └── lib/                 utils, webgl feature detection, maplibre-style
 
 public/
@@ -69,13 +71,22 @@ the hairline-bordered `AssetPlaceholder`.
 | `sections/projects-section.tsx`       | Server — pure render                            |
 | `sections/pipeline-section.tsx`       | **Client** — `motion.path` + `whileInView`      |
 | `sections/stack-section.tsx`          | Server                                           |
-| `sections/contact-section.tsx`        | Server                                           |
-| `site/site-header.tsx`                | Server                                           |
+| `sections/contact-section.tsx`        | Server — includes the closing ASCII horizon      |
+| `ascii/ascii-art.tsx`                 | **Client** — fits + plays ascii-magic-art pieces |
+| `site/site-header.tsx`                | **Client** — scroll-spy nav + replay intro       |
 
 The map is loaded after hydration via `useEffect(() => import("@/components/map/map-canvas"))`,
 not via `next/dynamic({ ssr: false })`. The latter produces hydration
 mismatches because the SSR pass renders the loading state and the client
 moves past it.
+
+ASCII artwork follows the same rule: `components/ascii/ascii-art.tsx` renders a
+stable wrapper and `<pre>` on the server, then imports the piece module and
+`ascii-magic-art/runtime/player.js` in an effect. Pieces are referenced by slug
+from `src/data/ascii.ts`; the player appends its canvas, pauses off-screen and
+honours reduced motion. Adding a piece means registering its loader in the
+`PIECES` map (static import per slug for Turbopack), adding copy to
+`src/data/ascii.ts`, and dropping `<AsciiArt />` into a section.
 
 ## Map sandbox detail
 

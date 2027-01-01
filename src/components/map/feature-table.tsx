@@ -62,8 +62,8 @@ export function FeatureTable({ activeLayerId }: { activeLayerId: string }) {
   const focused = activeLayerId;
 
   return (
-    <div className="border-t border-rule">
-      <div className="space-y-6 p-4">
+    <div className="border-t border-rule/70">
+      <div className="space-y-7 p-5">
         {mapLayers.map((layer) => {
           const view = vectorViewOf(layer);
           return (
@@ -99,7 +99,7 @@ function RasterSummaryTable({
         Continuous grid, not discrete features: the table below summarises the
         raster instead of listing every cell.
       </p>
-      <div className="overflow-x-auto border border-rule">
+      <div className="overflow-x-auto rounded-xl border border-rule/80">
         <table className="w-full border-collapse font-mono text-xs">
           <thead>
             <tr className="bg-surface text-muted-foreground">
@@ -137,7 +137,7 @@ function VectorTable({
     return (
       <section className={isActive ? "" : "text-muted-foreground"}>
         <h3 className="label-mono mb-2 text-brand-strong">(loading)</h3>
-        <div className="h-16 border border-rule bg-surface/50 motion-safe:animate-pulse" />
+        <div className="h-16 rounded-xl border border-rule/80 bg-surface/50 motion-safe:animate-pulse" />
       </section>
     );
   }
@@ -154,7 +154,7 @@ function VectorTable({
         {error ? `(${error})` : ""}
       </h3>
       {features.length ? (
-        <div className="overflow-x-auto border border-rule">
+        <div className="overflow-x-auto rounded-xl border border-rule/80">
           <table className="w-full border-collapse font-mono text-xs">
             <thead>
               <tr className="bg-surface text-muted-foreground">
@@ -193,7 +193,7 @@ function VectorTable({
           </table>
         </div>
       ) : loading ? (
-        <div className="h-16 border border-rule bg-surface/50 motion-safe:animate-pulse" />
+        <div className="h-16 rounded-xl border border-rule/80 bg-surface/50 motion-safe:animate-pulse" />
       ) : (
         <p className="font-mono text-xs text-muted-foreground">
           no features in this layer

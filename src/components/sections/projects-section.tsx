@@ -28,18 +28,12 @@ export function ProjectsSection() {
       <SectionHeading id="projects">Field-tested open source.</SectionHeading>
       <SectionLede>{projectsIntro}</SectionLede>
 
-      {featured ? (
-        <div className="border border-rule">
-          <FeaturedProject project={featured} />
-        </div>
-      ) : null}
+      {featured ? <FeaturedProject project={featured} /> : null}
 
-      {/* 1px gap over a rule-coloured plane draws the hairlines, so the index
-          reflows to any column count without per-item border maths. */}
       {rest.length ? (
-        <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((p) => (
-            <li key={p.id} className="bg-background">
+            <li key={p.id} className="h-full">
               <ProjectRow project={p} />
             </li>
           ))}

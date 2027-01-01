@@ -2,9 +2,10 @@
 
 The personal portfolio of Daniel Fernández Villanueva, a geospatial data
 engineer and forestry domain expert. It is a single-page application built on
-Next.js 16 that presents professional work as a field instrument rather than a
-brochure: dark, hairline-bordered, mono-labelled, and authored in a single
-"Terminal de campo" art direction.
+Next.js 16 that presents professional work as a living field notebook rather
+than a brochure: deep forest ink, warm bone text, soft rounded panels, organic
+serif headlines and animated ASCII fields, authored in one "Bosque Vivo" art
+direction.
 
 The site carries three interlocking narratives — professional track record,
 selected delivery work, and a live map sandbox of real Earth observation
@@ -13,19 +14,23 @@ copy, metrics, and spatial configuration are never duplicated in markup.
 
 ## Art direction
 
-The visual language fuses a data console with the warm, organic feel of a
-forestry research station. It is dark-mode by default and rejects rounded
-cards in favour of 1px hairlines. A burnt-oxide accent (`#8C5A3A`) is reserved
-for interactive and large-scale typography, while a lighter sibling
-(`#C08050`) carries small labels and links so that every text pairing clears
-WCAG AA. The basemap is desaturated satellite imagery, so the map reads as a
-muted layer under the interface rather than a competing photograph.
+The visual language is an organic field notebook: deep forest-ink canvas
+(`#0B0F0C`), warm bone text (`#ECE8DC`), clay primary actions (`#9A5F37`),
+warm-sand labels (`#D9A373`) and a moss accent (`#93B07E`). Fraunces carries
+the headings with an editorial softness, Inter keeps body copy comfortable and
+JetBrains Mono is reserved for measurements and code. Surfaces are softly
+rounded with layered shadows and quiet green-tinted hairlines; every text
+pairing clears WCAG AA in both modes.
 
-Every section frames itself as an instrument: an indexed rail, a mono caption,
-and figures rendered with tabular numerals. Motion is used only where it
-carries information — counters that count into view, a pipeline whose stroke
-draws as it is read — and collapses entirely under
-`prefers-reduced-motion`.
+Living ASCII artwork from [`ascii-magic-art`](./DESIGN.md) gives the page its
+memorable moments: a growing tree in the hero specimen card, a wireframe globe
+beside the map heading, a fern fractal beside the toolbox and a sunrise horizon
+closing the contact section. Pieces play only while in view and hold a still
+frame for `prefers-reduced-motion`.
+
+Motion is used only where it carries information — counters that count into
+view, a pipeline whose stroke draws as it is read, and section reveals that
+settle once — and collapses entirely under `prefers-reduced-motion`.
 
 ## The field map
 
@@ -105,6 +110,7 @@ The project separates content, structure and presentation cleanly:
 | Framework | Next.js 16 (App Router, Turbopack) |
 | UI runtime | React 19 |
 | Styling | Tailwind CSS v4, shadcn/ui (new-york) over Radix primitives |
+| Living ASCII | `ascii-magic-art` (canvas runtime) |
 | Mapping | MapLibre GL JS 6, no API key |
 | Motion | Motion 13 |
 | Language | TypeScript 5 (strict) |
@@ -117,8 +123,8 @@ build rather than how to operate it:
 
 - [`docs/architecture.md`](./docs/architecture.md) — structure, data flow and
   the server/client boundary.
-- [`docs/design-system.md`](./docs/design-system.md) — the "Terminal de campo"
-  palette, typography, motion and accessibility rules.
+- [`docs/design-system.md`](./docs/design-system.md) — the "Bosque Vivo"
+  palette, typography, ASCII artwork, motion and accessibility rules.
 - [`docs/map.md`](./docs/map.md) — the mapping stack, basemap, layer model and
   spatial data sources.
 - [`docs/assets.md`](./docs/assets.md) — the asset manifest and the

@@ -6,7 +6,7 @@ you are onboarding an agent or contributing to the codebase.
 | Doc                          | Scope                                                              |
 | ---------------------------- | ------------------------------------------------------------------ |
 | [architecture.md](./architecture.md) | Directory layout, data flow, server vs client boundaries. |
-| [design-system.md](./design-system.md) | "Terminal de campo" palette, type, motion, a11y.     |
+| [design-system.md](./design-system.md) | "Bosque Vivo" palette, type, living ASCII, motion, a11y. |
 | [map.md](./map.md)                   | MapLibre style, basemap, fallback, data swap.          |
 | [assets.md](./assets.md)             | `sync-assets.mjs` and the `AssetImage` placeholder.   |
 | [AGENTS.md](./AGENTS.md)             | Conventions for AI agents editing this project.        |

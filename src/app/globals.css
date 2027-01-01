@@ -14,20 +14,20 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
 
-  /* Elevation ladder — the hairline world has no shadows, so depth is
-     carried by surface steps and rule brightness instead. */
+  /* Elevation ladder — soft forest surfaces, separated by quiet hairlines */
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
 
-  /* Brand */
+  /* Brand — clay action, warm sand signal, moss for living accents */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-brand-strong: var(--brand-strong);
   --color-brand-strong-foreground: var(--brand-strong-foreground);
+  --color-moss: var(--moss);
 
-  /* Neuter shadcn "accent" so hover states stay neutral, not brown */
+  /* Neuter shadcn "accent" so hover states stay a quiet surface step */
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
 
@@ -57,13 +57,13 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Type system (fixed from self-reference bug) */
+  /* Type system: organic serif display, Inter body, JetBrains Mono data */
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
-  --font-heading: var(--font-space-grotesk);
+  --font-heading: var(--font-fraunces);
 
-  /* Geometry: tight, hairline aesthetic */
-  --radius: 0.25rem;
+  /* Geometry: rounded, organic corners derived from one base radius */
+  --radius: 0.75rem;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -78,7 +78,7 @@
 
   /* Motion — explicit curves; never ease-in on a UI element */
   --transition-ui: color, background-color, border-color, text-decoration-color,
-    fill, stroke, opacity, transform;
+    fill, stroke, opacity, transform, box-shadow;
   --ease-console: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-console-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -87,107 +87,108 @@
   --duration-slow: 320ms;
 }
 
-/* Terminal de campo — light fallback (only used if user removes .dark) --- */
+/* Bosque Vivo — light fallback (only used if user removes .dark) -------- */
 :root {
-  --background: #E8E6DF;
-  --foreground: #0A0B0A;
-  --card: #F2EFE7;
-  --card-foreground: #0A0B0A;
-  --popover: #F2EFE7;
-  --popover-foreground: #0A0B0A;
+  --background: #F3F0E6;
+  --foreground: #16201A;
+  --card: #FBF9F2;
+  --card-foreground: #16201A;
+  --popover: #FFFDF7;
+  --popover-foreground: #16201A;
 
-  --surface: #EDEAE1;
-  --surface-raised: #FBF9F4;
-  --rule: #B4AE9E;
-  --rule-strong: #8E8878;
+  --surface: #ECE8DA;
+  --surface-raised: #FFFDF7;
+  --rule: #D3CEBF;
+  --rule-strong: #A9A392;
 
-  --primary: #8C5A3A;
-  --primary-foreground: #F5F2EC;
-  --brand-strong: #6B4024;
-  --brand-strong-foreground: #0A0B0A;
+  --primary: #8A5535;
+  --primary-foreground: #FBF7EE;
+  --brand-strong: #6F4224;
+  --brand-strong-foreground: #FBF9F2;
+  --moss: #4F6B44;
 
-  --accent: #DDD8C8;
-  --accent-foreground: #0A0B0A;
+  --accent: #E5E0D1;
+  --accent-foreground: #16201A;
 
-  --secondary: #DDD8C8;
-  --secondary-foreground: #0A0B0A;
-  --muted: #DDD8C8;
-  --muted-foreground: #5A5C55;
-  --destructive: #7A2B22;
-  --input: #C6C0B0;
-  --border: #B4AE9E;
-  --ring: #6B4024;
+  --secondary: #E9E4D6;
+  --secondary-foreground: #16201A;
+  --muted: #E9E4D6;
+  --muted-foreground: #58635A;
+  --destructive: #A33B28;
+  --input: #D3CEBF;
+  --border: #D3CEBF;
+  --ring: #8A5535;
 
-  --chart-1: #8C5A3A;
-  --chart-2: #6B8E23;
-  --chart-3: #7A2B22;
-  --chart-4: #4A6FA5;
-  --chart-5: #5A5C55;
+  --chart-1: #8A5535;
+  --chart-2: #5C7A4E;
+  --chart-3: #A33B28;
+  --chart-4: #4A6F88;
+  --chart-5: #58635A;
 
-  --sidebar: #F2EFE7;
-  --sidebar-foreground: #0A0B0A;
-  --sidebar-primary: #8C5A3A;
-  --sidebar-primary-foreground: #F5F2EC;
-  --sidebar-accent: #DDD8C8;
-  --sidebar-accent-foreground: #0A0B0A;
-  --sidebar-border: #B4AE9E;
-  --sidebar-ring: #6B4024;
+  --sidebar: #FBF9F2;
+  --sidebar-foreground: #16201A;
+  --sidebar-primary: #8A5535;
+  --sidebar-primary-foreground: #FBF7EE;
+  --sidebar-accent: #E5E0D1;
+  --sidebar-accent-foreground: #16201A;
+  --sidebar-border: #D3CEBF;
+  --sidebar-ring: #8A5535;
 }
 
-/* Terminal de campo — DARK (default theme for this site) ---------------- */
+/* Bosque Vivo — DARK (default theme for this site) ----------------------- */
 .dark {
-  --background: #0A0B0A;
-  --foreground: #E8E6DF;
-  --card: #141613;
-  --card-foreground: #E8E6DF;
-  --popover: #141613;
-  --popover-foreground: #E8E6DF;
+  --background: #0B0F0C;
+  --foreground: #ECE8DC;
+  --card: #141C16;
+  --card-foreground: #ECE8DC;
+  --popover: #18221B;
+  --popover-foreground: #ECE8DC;
 
   /* Elevation ladder: background → surface → card → surface-raised */
-  --surface: #0F100E;
-  --surface-raised: #1B1E18;
+  --surface: #101611;
+  --surface-raised: #1A241C;
 
-  /* Hairlines. `--rule` matches `--border`; `--rule-strong` is reserved for
-     interactive edges (hover, active nav, focused rows) so a live element is
-     distinguishable from a static one without any colour shift. */
-  --rule: #26281F;
-  --rule-strong: #35392C;
+  /* Quiet green-tinted hairlines. `--rule-strong` is for interactive edges. */
+  --rule: #222C24;
+  --rule-strong: #3A4A3F;
 
-  /* Burnt oxide — primary CTA, large text, map highlights */
-  --primary: #8C5A3A;
-  --primary-foreground: #F5F2EC;
+  /* Warm clay — primary CTA, large text, map highlights (AA with cream) */
+  --primary: #9A5F37;
+  --primary-foreground: #FBF7EE;
 
-  /* Lighter oxide for small text, links, focus rings — AA contrast */
-  --brand-strong: #C08050;
-  --brand-strong-foreground: #0A0B0A;
+  /* Warm sand — small text, links, focus rings (8.7:1 over background) */
+  --brand-strong: #D9A373;
+  --brand-strong-foreground: #0B0F0C;
 
-  /* Neuter shadcn "accent" so hover states stay neutral */
-  --accent: #1E201B;
-  --accent-foreground: #E8E6DF;
+  /* Moss — living gradients, ASCII artwork and the organic accent */
+  --moss: #93B07E;
 
-  --secondary: #1E201B;
-  --secondary-foreground: #E8E6DF;
-  --muted: #1E201B;
-  --muted-foreground: #8C8F87;
-  --destructive: #B83A2B;
-  --input: #26281F;
-  --border: #26281F;
-  --ring: #C08050;
+  --accent: #1B261E;
+  --accent-foreground: #ECE8DC;
 
-  --chart-1: #C08050;
-  --chart-2: #9DA68A;
-  --chart-3: #B83A2B;
-  --chart-4: #6F8AA8;
-  --chart-5: #8C8F87;
+  --secondary: #18221B;
+  --secondary-foreground: #ECE8DC;
+  --muted: #18221B;
+  --muted-foreground: #A3AC9F;
+  --destructive: #C4563F;
+  --input: #263229;
+  --border: #222C24;
+  --ring: #D9A373;
 
-  --sidebar: #0A0B0A;
-  --sidebar-foreground: #E8E6DF;
-  --sidebar-primary: #8C5A3A;
-  --sidebar-primary-foreground: #F5F2EC;
-  --sidebar-accent: #1E201B;
-  --sidebar-accent-foreground: #E8E6DF;
-  --sidebar-border: #26281F;
-  --sidebar-ring: #C08050;
+  --chart-1: #D9A373;
+  --chart-2: #93B07E;
+  --chart-3: #C4563F;
+  --chart-4: #7FA3B8;
+  --chart-5: #A3AC9F;
+
+  --sidebar: #0B0F0C;
+  --sidebar-foreground: #ECE8DC;
+  --sidebar-primary: #9A5F37;
+  --sidebar-primary-foreground: #FBF7EE;
+  --sidebar-accent: #1B261E;
+  --sidebar-accent-foreground: #ECE8DC;
+  --sidebar-border: #222C24;
+  --sidebar-ring: #D9A373;
 }
 
 @layer base {
@@ -196,15 +197,31 @@
   }
   html {
     @apply font-sans;
-    font-feature-settings: "ss01", "cv11";
+    font-feature-settings: "cv11";
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
-    /* Theme the scrollbar from the palette — it ships with the browser and
-       belongs to no design system otherwise. */
     scrollbar-color: var(--rule-strong) transparent;
   }
   body {
     @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(
+        70rem 42rem at 78% -12%,
+        color-mix(in oklab, var(--moss) 8%, transparent),
+        transparent 65%
+      ),
+      radial-gradient(
+        55rem 32rem at 6% 12%,
+        color-mix(in oklab, var(--primary) 7%, transparent),
+        transparent 70%
+      );
+    background-attachment: fixed;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
   }
   ::selection {
     background: var(--primary);
@@ -216,14 +233,12 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
-  /* Skip-link target — clears the sticky header on every breakpoint. 7rem
-     covers the 49px header on desktop and the 49px header plus the 38px index
-     strip on mobile. */
+  /* Skip-link target — clears the sticky header on every breakpoint. */
   .skip-target {
     scroll-margin-top: 7rem;
   }
   a {
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.22em;
   }
   input,
   textarea,
@@ -240,6 +255,7 @@
   ::-webkit-scrollbar-thumb {
     background-color: var(--rule-strong);
     border: 3px solid var(--background);
+    border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background-color: var(--brand-strong);
@@ -250,7 +266,7 @@
 @utility label-mono {
   font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   font-size: 0.6875rem;
   line-height: 1.1;
   font-weight: 500;
@@ -262,20 +278,6 @@
   font-feature-settings: "tnum";
 }
 
-@utility hairline {
-  border-width: 1px;
-  border-color: var(--border);
-}
-
-@utility eyebrow {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font-size: 0.625rem;
-  font-weight: 500;
-  color: var(--brand-strong);
-}
-
 /* Prose defaults — one measure, balanced headings, no ragged last lines. */
 @utility prose-body {
   max-width: var(--container-prose);
@@ -284,28 +286,59 @@
 
 @utility headline {
   font-family: var(--font-heading);
+  font-weight: 500;
+  font-optical-sizing: auto;
   text-wrap: balance;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.018em;
 }
 
-/* One authored ambient effect in the whole page: light bleeding off the top
-   edge of the console face. Static, so reduced-motion needs no branch. */
-@utility phosphor-bleed {
-  background-image: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--primary) 18%, transparent) 0%,
-    color-mix(in oklab, var(--primary) 5%, transparent) 32%,
-    transparent 60%
-  );
+/* Soft layered elevation — offset and blur, never a zero-offset halo. */
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.22),
+    0 18px 42px -26px rgba(0, 0, 0, 0.55);
 }
 
-/* Console texture: hairline columns, one per content quarter. */
-@utility rule-grid {
-  background-image: repeating-linear-gradient(
-    to right,
-    color-mix(in oklab, var(--rule) 60%, transparent) 0 1px,
-    transparent 1px 25%
-  );
+@utility shadow-lift {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.24),
+    0 30px 64px -30px rgba(0, 0, 0, 0.68);
+}
+
+@utility shadow-inset-soft {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 10px 30px -22px rgba(0, 0, 0, 0.5);
+}
+
+/* Organic background washes. Mist is a living gradient built from moss and
+   clay, used behind the hero and the closing horizon. */
+@utility mist-moss {
+  background-image:
+    radial-gradient(
+      42rem 30rem at 72% 22%,
+      color-mix(in oklab, var(--moss) 22%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      34rem 26rem at 18% 82%,
+      color-mix(in oklab, var(--primary) 18%, transparent),
+      transparent 70%
+    );
+}
+
+@utility mist-clay {
+  background-image:
+    radial-gradient(
+      36rem 22rem at 50% 0%,
+      color-mix(in oklab, var(--primary) 22%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      28rem 20rem at 85% 60%,
+      color-mix(in oklab, var(--moss) 16%, transparent),
+      transparent 72%
+    );
 }
 
 /* Press feedback for anything the pointer can push. Gated on a fine pointer
@@ -313,7 +346,7 @@
 @utility pressable {
   @media (hover: hover) and (pointer: fine) {
     &:active {
-      transform: scale(0.98);
+      transform: scale(0.985);
     }
   }
 }
@@ -384,6 +417,64 @@ html[data-intro="active"] [data-reveal="clip"] {
   [data-entrance] {
     display: none;
   }
+}
+
+/* MapLibre chrome, themed from the palette. Vendor CSS is unlayered, so these
+   rules sit outside @layer to win the cascade. */
+.maplibregl-ctrl-group {
+  background-color: var(--card) !important;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0.75rem !important;
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.65) !important;
+  overflow: hidden;
+}
+.maplibregl-ctrl-group:not(:empty) {
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.65) !important;
+}
+.maplibregl-ctrl-group button {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 0 !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--rule) !important;
+}
+.maplibregl-ctrl-group button:focus:first-child {
+  border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+}
+.maplibregl-ctrl-group button:focus:last-child {
+  border-radius: 0 0 var(--radius-md) var(--radius-md) !important;
+}
+.maplibregl-ctrl button .maplibregl-ctrl-icon {
+  filter: invert(0.92) sepia(0.12);
+  opacity: 0.9;
+}
+.maplibregl-ctrl button:not(:disabled):hover {
+  background-color: color-mix(in oklab, var(--foreground) 10%, transparent) !important;
+}
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  background-color: color-mix(in oklab, var(--card) 92%, transparent) !important;
+  color: var(--muted-foreground) !important;
+  border: 1px solid var(--rule);
+  border-radius: 999px !important;
+  backdrop-filter: blur(10px);
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--muted-foreground) !important;
+}
+.maplibregl-ctrl-attrib a:hover {
+  color: var(--foreground) !important;
+}
+.maplibregl-ctrl-attrib-button {
+  filter: invert(0.9);
+  background-color: transparent !important;
+}
+.maplibregl-ctrl-scale {
+  background-color: color-mix(in oklab, var(--card) 88%, transparent) !important;
+  border-color: var(--rule-strong) !important;
+  color: var(--muted-foreground) !important;
+  border-radius: 0.35rem;
+  padding: 1px 6px;
 }
 
 /* Disable ambient animations when the user prefers reduced motion */

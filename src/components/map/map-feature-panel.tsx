@@ -23,11 +23,14 @@ export function MapFeaturePanel({ layer, feature, lngLat, onClear }: Props) {
   return (
     <aside
       aria-label={`${layer.label} feature details`}
-      className={cn("flex flex-col border border-rule bg-background", isOpen ? "" : "hidden")}
+      className={cn(
+        "flex flex-col overflow-hidden rounded-2xl border border-rule/80 bg-card/60 shadow-inset-soft",
+        isOpen ? "" : "hidden"
+      )}
     >
-      <div className="flex items-center justify-between border-b border-rule px-3 py-2">
+      <div className="flex items-center justify-between border-b border-rule/70 px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="label-mono text-brand-strong">{"// feature"}</span>
+          <span className="label-mono text-brand-strong">Feature</span>
           <span className="font-mono text-xs text-foreground">
             {layer.shortLabel}
           </span>

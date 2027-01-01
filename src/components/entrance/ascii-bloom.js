@@ -10,7 +10,7 @@ let grown = false;
 let running = false;
 let rafId = 0;
 
-const BG = "#0A0B0A";
+const BG = "#0B0F0C";
 const FONT_STACK = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
 const FONT_WEIGHT = 600;
 let REDUCED = false;
@@ -633,7 +633,7 @@ function resize() {
   bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.47, 0, W * 0.5, H * 0.47, Math.hypot(W, H) * 0.62);
   bgGrad.addColorStop(0, "#231c15");
   bgGrad.addColorStop(0.5, "#13110e");
-  bgGrad.addColorStop(1, "#0a0b0a");
+  bgGrad.addColorStop(1, "#0b0f0c");
 
   radius = Math.max(48, Math.min(W, H) * 0.08);
   tree = buildTree3D(seed);

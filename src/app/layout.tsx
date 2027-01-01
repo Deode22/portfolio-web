@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { siteCopy } from "@/data/profile";
 import { assetUrl, resolveAsset } from "@/lib/assets";
@@ -13,10 +13,11 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-fraunces",
   display: "swap",
+  axes: ["SOFT", "WONK", "opsz"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -26,7 +27,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0A0B0A",
+  themeColor: "#0B0F0C",
   width: "device-width",
   initialScale: 1,
 };
@@ -89,7 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("dark h-full antialiased", inter.variable, spaceGrotesk.variable, jetbrains.variable)}
+      className={cn("dark h-full antialiased", inter.variable, fraunces.variable, jetbrains.variable)}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <noscript>

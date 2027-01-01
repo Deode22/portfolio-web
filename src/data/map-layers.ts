@@ -160,15 +160,15 @@ export const mapIntro =
 /** Copy for the three non-live map states. */
 export const mapStatusCopy = {
   loading: {
-    title: "// loading field map",
+    title: "Loading field map",
     body: "Fetching basemap tiles.",
   },
   noWebGL: {
-    title: "// webgl unavailable",
+    title: "WebGL unavailable",
     body: "This browser does not provide a usable WebGL context. Every layer's feature data is available in the table below.",
   },
   noScript: {
-    title: "// javascript required",
+    title: "JavaScript required",
     body: "The same feature data is listed in the table below.",
   },
 } as const;
