@@ -29,7 +29,9 @@ closing the contact section. Pieces play only while in view and hold a still
 frame for `prefers-reduced-motion`.
 
 There is no blocking entrance animation: the hero, with Daniel's portrait plate,
-is visible immediately. Motion is used only where it carries information —
+is visible immediately. Instead, the `00 Tree` nav item (or pressing `0`) scrolls
+to the About living-canopy plate and replays the detailed dot-halftone tree.
+Motion is used only where it carries information —
 counters that count into view, a pipeline whose stroke draws as it is read, and
 section reveals that settle once — and collapses entirely under
 `prefers-reduced-motion`.

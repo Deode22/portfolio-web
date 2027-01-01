@@ -4,14 +4,17 @@ import { useEffect, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { Code, Briefcase } from "lucide-react";
 
+import { treeReplay } from "@/data/ascii";
 import { siteCopy } from "@/data/profile";
 import { sections } from "@/data/sections";
+import { replayTree } from "@/components/ascii/replay-tree";
 import { cn } from "@/lib/utils";
 
 /**
  * Sticky console header. The section indices are not decoration: they match
  * the per-section rail, and the nav tracks which section owns the viewport so
- * the index doubles as a position readout.
+ * the index doubles as a position readout. The leading `00 Tree` entry scrolls
+ * to the living-canopy plate and restarts its ASCII growth loop.
  */
 export function SiteHeader() {
   const [activeId, setActiveId] = useState<string>(sections[0].id);
@@ -61,6 +64,26 @@ export function SiteHeader() {
     setActiveId(current);
   });
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== treeReplay.key) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      replayTree();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-rule bg-background">
@@ -74,6 +97,21 @@ export function SiteHeader() {
 
           <nav className="ml-auto hidden lg:block" aria-label="Sections">
             <ul className="flex items-center gap-5">
+              <li>
+                <button
+                  type="button"
+                  onClick={replayTree}
+                  aria-label={treeReplay.aria}
+                  aria-keyshortcuts={treeReplay.key}
+                  title={treeReplay.aria}
+                  className="label-mono pressable flex items-baseline gap-1.5 border-b border-transparent py-1 text-muted-foreground transition-colors duration-fast ease-console hover:border-rule hover:text-foreground focus-visible:text-foreground"
+                >
+                  <span className="numeric text-brand-strong">
+                    {treeReplay.index}
+                  </span>
+                  {treeReplay.label}
+                </button>
+              </li>
               {sections.map((s) => {
                 const isActive = activeId === s.id;
                 return (
@@ -129,6 +167,20 @@ export function SiteHeader() {
         aria-label="Sections"
       >
         <ul className="mx-auto flex w-full max-w-shell items-center gap-1 overflow-x-auto px-5 py-1.5 sm:px-6 lg:px-8">
+          <li>
+            <button
+              type="button"
+              onClick={replayTree}
+              aria-label={treeReplay.aria}
+              aria-keyshortcuts={treeReplay.key}
+              className="label-mono pressable flex items-baseline gap-1.5 whitespace-nowrap border-b border-transparent px-1.5 py-1.5 text-muted-foreground transition-colors duration-fast ease-console hover:text-foreground focus-visible:text-foreground"
+            >
+              <span className="numeric text-brand-strong">
+                {treeReplay.index}
+              </span>
+              {treeReplay.label}
+            </button>
+          </li>
           {sections.map((s) => {
             const isActive = activeId === s.id;
             return (

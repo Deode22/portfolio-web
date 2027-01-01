@@ -80,15 +80,17 @@ with a `ResizeObserver`, and remaps the palette to the CSS ink colour when
 
 Pieces currently on the page (copy/aria in `src/data/ascii.ts`):
 
-| Where                       | Piece             | Mode         |
-| --------------------------- | ----------------- | ------------ |
-| About specimen plate (hero) | `growing-tree`    | full colour  |
-| Map heading                 | `wireframe-globe` | mono moss    |
-| Stack heading               | `fern-fractal`    | mono moss    |
-| Contact close               | `mountain-sunrise`| full colour  |
+| Where                       | Piece             | Mode                        |
+| --------------------------- | ----------------- | --------------------------- |
+| About specimen plate (hero) | `growing-tree`    | full colour, `dots` look    |
+| Map heading                 | `wireframe-globe` | mono moss                   |
+| Stack heading               | `fern-fractal`    | mono moss                   |
+| Contact close               | `mountain-sunrise`| full colour                 |
 
 The site no longer runs a first-load entrance animation; the hero (with the
-portrait plate) is visible immediately.
+portrait plate) is visible immediately. The header's `00 Tree` nav item (and the
+`0` key) scrolls to the living-canopy plate and dispatches a replay event that
+restarts the `growing-tree` loop from frame zero via `src/components/ascii/replay-tree.ts`.
 
 ## Section rhythm
 

@@ -16,6 +16,13 @@ export type AsciiEntry = {
   caption: string;
 };
 
+export const treeReplay = {
+  index: "00",
+  label: "Tree",
+  aria: "Scroll to the living canopy and replay its animation",
+  key: "0",
+} as const;
+
 export const asciiCopy: Record<"hero" | "map" | "stack" | "horizon", AsciiEntry> = {
   hero: {
     slug: "growing-tree",

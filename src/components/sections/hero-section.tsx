@@ -10,6 +10,7 @@ import { assetUrl, resolveAsset } from "@/lib/assets";
 import { Button } from "@/components/ui/button";
 import { AssetImage } from "@/components/ui/asset-image";
 import { AsciiArt } from "@/components/ascii/ascii-art";
+import { TREE_PLATE_ID, TREE_REPLAY_EVENT } from "@/components/ascii/replay-tree";
 import { StatCounter } from "@/components/sections/hero-stat";
 import { HighlightCard } from "@/components/sections/highlight-card";
 
@@ -143,8 +144,12 @@ export function HeroSection() {
             separate section in the nav. */}
         <div className="pb-14 pt-10 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-16">
           <div className="flex flex-col gap-6">
-            {/* Living canopy specimen: the ascii-magic tree in a console plate. */}
-            <figure className="grid items-center gap-5 border border-rule bg-surface p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+            {/* Living canopy specimen: the ascii-magic tree in a console plate.
+                The "00 Tree" nav item scrolls here and restarts the loop. */}
+            <figure
+              id={TREE_PLATE_ID}
+              className="grid scroll-mt-28 items-center gap-5 border border-rule bg-surface p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_22rem]"
+            >
               <figcaption className="flex flex-col gap-2">
                 <span className="label-mono text-brand-strong">
                   {asciiCopy.hero.title}
@@ -157,7 +162,9 @@ export function HeroSection() {
                 <AsciiArt
                   piece={asciiCopy.hero.slug}
                   label={asciiCopy.hero.aria}
-                  maxSize={6}
+                  look="dots"
+                  replayEvent={TREE_REPLAY_EVENT}
+                  maxSize={6.5}
                 />
               </div>
             </figure>
