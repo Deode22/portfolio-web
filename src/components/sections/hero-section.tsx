@@ -28,8 +28,9 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="skip-target relative isolate overflow-hidden border-b border-rule bg-background"
     >
-      {/* The page's one authored ambient moment: light bleeding off the top
-          edge of the console face, over a hairline column grid. */}
+      {/* Ambient field light: moss/clay mist behind the console face, over the
+          hairline column grid. */}
+      <div aria-hidden className="mist-moss absolute inset-0 -z-10 opacity-60" />
       <div aria-hidden className="phosphor-bleed absolute inset-0 -z-10" />
       <div aria-hidden className="rule-grid absolute inset-0 -z-10 opacity-45" />
 
@@ -50,13 +51,13 @@ export function HeroSection() {
           </span>
         </div>
 
-        <div className="grid gap-x-12 gap-y-10 pb-14 pt-12 sm:pb-16 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-start lg:gap-y-0 lg:pb-20 lg:pt-20">
+        <div className="grid gap-x-12 gap-y-10 pb-14 pt-12 sm:pb-16 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start lg:gap-y-0 lg:pb-20 lg:pt-20">
           <div className="flex min-w-0 flex-col">
             <h1
               id="hero-heading"
               data-reveal
               style={{ transitionDelay: "120ms" }}
-              className="headline text-[clamp(2.75rem,9.5vw,6rem)] leading-[0.92] text-foreground"
+              className="headline text-[clamp(2.9rem,8.8vw,5.75rem)] leading-[0.94] text-foreground"
             >
               {firstName}
               <br />
@@ -66,7 +67,7 @@ export function HeroSection() {
             <p
               data-reveal
               style={{ transitionDelay: "190ms" }}
-              className="mt-7 max-w-[26ch] font-heading text-lg leading-snug text-foreground whitespace-pre-line md:text-xl"
+              className="mt-7 max-w-[26ch] font-heading text-xl leading-snug text-foreground whitespace-pre-line md:text-2xl"
             >
               {siteCopy.title}
             </p>
@@ -74,7 +75,7 @@ export function HeroSection() {
             <p
               data-reveal
               style={{ transitionDelay: "250ms" }}
-              className="prose-body mt-5 text-lg leading-relaxed text-foreground/90 md:text-xl"
+              className="prose-body mt-6 text-lg leading-relaxed text-foreground/90 md:text-xl"
             >
               {siteCopy.valueProp}.
             </p>
@@ -120,20 +121,24 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Portrait plate. The image slot carries the only real photography
-              on the page, so it gets a lifted surface and a hairline edge. */}
+          {/* Portrait plate, recovered straight from the console: square hairline
+              frame with the coordinates readout beneath. */}
           <div
             data-reveal="clip"
             style={{ transitionDelay: "220ms" }}
-            className="lg:justify-self-end"
+            className="relative lg:justify-self-end"
           >
-            <div className="relative aspect-[4/5] w-full max-w-[15rem] overflow-hidden border border-rule bg-surface lg:w-[15rem]">
+            <div
+              aria-hidden
+              className="absolute -inset-4 -z-10 bg-gradient-to-br from-moss/18 via-transparent to-primary/20 blur-2xl"
+            />
+            <div className="relative aspect-[4/5] w-full max-w-[16rem] overflow-hidden border border-rule-strong/70 bg-surface shadow-sm lg:w-[16rem]">
               <AssetImage
                 path={siteCopy.avatarPath}
                 alt={`${siteCopy.name}, ${siteCopy.title}`}
                 fill
                 preload
-                sizes="(max-width: 1024px) 15rem, 15rem"
+                sizes="(max-width: 1024px) 16rem, 16rem"
                 className="bg-surface"
               />
             </div>
@@ -147,25 +152,16 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Instrument readout — three figures on one shared hairline, sized to
-            read as evidence rather than as headline decoration. */}
+        {/* Instrument readout — three measured cards on straight hairlines. */}
         <Suspense>
           <div
             data-reveal
             style={{ transitionDelay: "440ms" }}
-            className="border-t border-rule"
+            className="border-t border-rule pt-6"
           >
-            <dl className="grid grid-cols-1 sm:grid-cols-3">
-              {stats.map((s, i) => (
-                <StatCounter
-                  key={s.id}
-                  stat={s}
-                  className={
-                    i > 0
-                      ? "border-t border-rule sm:border-t-0 sm:border-l"
-                      : undefined
-                  }
-                />
+            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {stats.map((s) => (
+                <StatCounter key={s.id} stat={s} />
               ))}
             </dl>
           </div>

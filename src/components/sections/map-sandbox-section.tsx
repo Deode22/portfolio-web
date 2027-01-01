@@ -23,7 +23,7 @@ export function MapSandboxSection() {
             mono
             inkClassName="text-moss"
             maxSize={7}
-            className="w-[15rem] opacity-80"
+            className="w-[15rem] opacity-70 transition-opacity duration-base ease-console hover:opacity-100"
           />
           <figcaption className="label-mono mt-2 text-right text-muted-foreground">
             {asciiCopy.map.title}

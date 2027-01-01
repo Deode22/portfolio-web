@@ -310,6 +310,36 @@
   );
 }
 
+/* Organic background washes. Mist is a living gradient built from moss and
+   clay, used behind the hero, feature cards and the closing horizon. */
+@utility mist-moss {
+  background-image:
+    radial-gradient(
+      42rem 30rem at 72% 22%,
+      color-mix(in oklab, var(--moss) 22%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      34rem 26rem at 18% 82%,
+      color-mix(in oklab, var(--primary) 18%, transparent),
+      transparent 70%
+    );
+}
+
+@utility mist-clay {
+  background-image:
+    radial-gradient(
+      36rem 22rem at 50% 0%,
+      color-mix(in oklab, var(--primary) 22%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      28rem 20rem at 85% 60%,
+      color-mix(in oklab, var(--moss) 16%, transparent),
+      transparent 72%
+    );
+}
+
 /* Press feedback for anything the pointer can push. Gated on a fine pointer
    so a tap on touch doesn't leave a stuck active state. */
 @utility pressable {

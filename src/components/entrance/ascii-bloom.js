@@ -12,10 +12,10 @@ let rafId = 0;
 
 const BG = "#0B0F0C";
 const FONT_STACK = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
-const FONT_WEIGHT = 600;
+const FONT_WEIGHT = 700;
 let REDUCED = false;
 
-const RAMP = ".,:;-=+*xo%#@";
+const RAMP = ".,:;-~=+*oxX%#&@";
 const CHARSET = [];
 for (const ch of RAMP + "/\\|_") {
   if (!CHARSET.includes(ch)) CHARSET.push(ch);
@@ -39,7 +39,7 @@ const PALETTE_DEFS = [
   { start: 40, steps: 14, stops: ["#273a1c", "#43592a", "#637a3a", "#8aa557"] },
   { start: 54, steps: 36, stops: ["#5f1f38", "#932e5c", "#ce4384", "#f260a0", "#ff84b8", "#ffb7d3", "#ffe8f2"] },
   { start: 90, steps: 20, stops: ["#5c3f1e", "#9c6d31", "#dba150", "#ffe6b0"] },
-  { start: 110, steps: 26, stops: ["#203618", "#335524", "#4c7932", "#6da044", "#8fc15d", "#b8dd86", "#e2f3c2"] },
+  { start: 110, steps: 26, stops: ["#162a13", "#243f1b", "#365b27", "#4d7330", "#67893b", "#8ea34d", "#c2cb78"] },
 ];
 const BARK_START = 0;
 const BARK_STEPS = 40;
@@ -75,6 +75,7 @@ let palette = [];
 let paletteHex = [];
 let atlases = [];
 let bgGrad = null;
+let vignetteGrad = null;
 
 let depthBuf = null;
 let glyphBuf = null;
@@ -192,9 +193,9 @@ function buildTree3D(randomSeed) {
   const sites = [];
   const buds = [];
   const maxDepth = 5;
-  const MAX_SITES = 520;
-  const TRUNK_LEN = 4.2;
-  const CROWN_START = 0.5; // la copa empieza a la mitad del tronco: la base queda desnuda
+  const MAX_SITES = 500;
+  const TRUNK_LEN = 4.0;
+  const CROWN_START = 0.45; // la copa empieza casi a la mitad del tronco: la base queda desnuda
 
   function perpBasis(dir) {
     const ref = Math.abs(dir[0]) > 0.75 ? [0, 1, 0] : [1, 0, 0];
@@ -238,11 +239,14 @@ function buildTree3D(randomSeed) {
       nz: normal[2],
       reveal,
       bloom: 0,
-      size: 0.14 + rng() * 0.1,
+      leaf: 0,
+      autoBloom: rng() < 0.09,
+      blossomSize: 0.82 + rng() * 0.4,
+      size: 0.15 + rng() * 0.11,
       tint: rng(),
       petals: rng() < 0.28 ? 6 : 5,
       hasFlower: rng() < 0.55,
-      leaves: 3 + ((rng() * 3) | 0),
+      leaves: 4 + ((rng() * 2) | 0),
       leafSpread: rng() * Math.PI * 2,
       greenTint: 0.82 + rng() * 0.36,
       rot: rng() * Math.PI * 2,
@@ -361,7 +365,7 @@ function buildTree3D(randomSeed) {
               ? 2 + (rng() < 0.2 ? 1 : 0)
               : depth === 3
                 ? 1 + (rng() < 0.2 ? 1 : 0)
-                : rng() < 0.35
+                : rng() < 0.55
                   ? 1
                   : 0;
         let a = rng() * Math.PI * 2;
@@ -381,33 +385,42 @@ function buildTree3D(randomSeed) {
         addBranch(end, cdT, len * (0.6 + rng() * 0.1), branch.radius1 * 0.95, depth + 1, t1 - 0.03, 0, undefined, false);
       }
 
-      // flores
-      if (depth >= maxDepth - 1) {
-        const prob = depth === maxDepth ? 0.45 : 0.22;
-        if (rng() < prob) addSite(end, tangent, t1);
-        if (rng() < 0.12) {
-          const frac = 0.32 + rng() * 0.48;
-          const p = branchPointAt(branch, frac);
-          addSite(p, branchTangentAt(branch, frac), timeAt(branch, frac));
+      // Follaje: racimos de hojas a lo largo de las ramas finas, no solo en la punta
+      if (depth >= 3) {
+        const endProb = depth === maxDepth ? 0.92 : depth === maxDepth - 1 ? 0.64 : 0.36;
+        if (rng() < endProb) addSite(end, tangent, t1);
+        const midCount = depth === maxDepth ? 3 : depth === maxDepth - 1 ? 2 : 1;
+        for (let j = 0; j < midCount; j++) {
+          if (rng() < 0.72) {
+            const frac = 0.2 + ((j + 0.3 + rng() * 0.5) / midCount) * 0.68;
+            const p = branchPointAt(branch, frac);
+            addSite(p, branchTangentAt(branch, frac), timeAt(branch, frac));
+          }
         }
+      }
+      // Flores extra para racimos que florecen al pasar el puntero
+      if (depth >= maxDepth - 1 && rng() < (depth === maxDepth ? 0.25 : 0.12)) {
+        const frac = 0.36 + rng() * 0.45;
+        const p = branchPointAt(branch, frac);
+        addSite(p, branchTangentAt(branch, frac), timeAt(branch, frac));
       }
     }
     return branch;
   }
 
   // Raices: salen de los costados de la base ensanchada y se hunden en el suelo
-  const rootCount = 7;
+  const rootCount = 8;
   for (let i = 0; i < rootCount; i++) {
     const a = (i / rootCount) * Math.PI * 2 + rng() * 0.6;
     const ca = Math.cos(a);
     const sa = Math.sin(a);
-    addBranch([ca * 0.3, sa * 0.3, 0.14], vnorm([ca, sa, -0.2]), 1.0 + rng() * 0.9, 0.15, 2, 0.04, 1);
+    addBranch([ca * 0.3, sa * 0.3, 0.14], vnorm([ca, sa, -0.2]), 1.0 + rng() * 0.9, 0.17, 2, 0.04, 1);
   }
 
-  const trunk = addBranch([0, 0, 0], vnorm([0.05, -0.04, 1]), TRUNK_LEN, 0.42, 0, 0.14, 2);
+  const trunk = addBranch([0, 0, 0], vnorm([0.05, -0.04, 1]), TRUNK_LEN, 0.46, 0, 0.14, 2);
 
   // Ramas principales: solo desde CROWN_START hacia arriba; abajo, tronco limpio.
-  const boughCount = 11;
+  const boughCount = 14;
   let azB = rng() * Math.PI * 2;
   for (let i = 0; i < boughCount; i++) {
     const uu = (i + rng() * 0.6) / boughCount; // 0 (abajo de la copa) .. 1 (arriba)
@@ -427,9 +440,9 @@ function buildTree3D(randomSeed) {
     const ce = Math.cos(elev);
     const se = Math.sin(elev);
     const dir = vnorm([ox * ce, oy * ce, se]);
-    const profile = Math.sin(Math.PI * (0.16 + 0.72 * uu)); // copa ovoide
-    const len = 0.7 + 1.65 * profile;
-    const rad = branchRadiusAt(trunk, frac) * (0.4 + rng() * 0.08);
+    const profile = Math.sin(Math.PI * (0.14 + 0.76 * uu)); // copa ovoide
+    const len = 0.7 + 1.85 * profile;
+    const rad = branchRadiusAt(trunk, frac) * (0.42 + rng() * 0.08);
     // las bajas caen un poco por su peso, las altas buscan la luz
     addBranch(p, dir, len, rad, 1, timeAt(trunk, frac) - 0.02, 0, 0.0 + 0.05 * uu, true);
   }
@@ -438,14 +451,14 @@ function buildTree3D(randomSeed) {
   const topP = branchPointAt(trunk, 1);
   const topDir = branchTangentAt(trunk, 1);
   const [tuTop, tvTop] = perpBasis(topDir);
-  for (let i = 0; i < 4; i++) {
-    const az = i * ((Math.PI * 2) / 3) + rng() * 0.6;
+  for (let i = 0; i < 5; i++) {
+    const az = i * ((Math.PI * 2) / 4) + rng() * 0.6;
     const ca = Math.cos(az);
     const sa = Math.sin(az);
     const ox = tuTop[0] * ca + tvTop[0] * sa;
     const oy = tuTop[1] * ca + tvTop[1] * sa;
     const ol = Math.hypot(ox, oy) || 1;
-    const central = i === 3;
+    const central = i === 4;
     const elev = central ? 1.3 : 0.85 + (rng() - 0.5) * 0.2;
     const dir = vnorm([(ox / ol) * Math.cos(elev), (oy / ol) * Math.cos(elev), Math.sin(elev)]);
     const llen = central ? 0.7 + rng() * 0.2 : 0.95 + rng() * 0.3;
@@ -455,9 +468,9 @@ function buildTree3D(randomSeed) {
   while (sites.length > MAX_SITES) sites.splice((rng() * sites.length) | 0, 1);
 
   // Silueta mas esbelta: estrecha en horizontal, alarga en vertical y afina ramas
-  const SLENDER_XY = 0.86;
-  const SLENDER_Z = 1.04;
-  const RADIUS_SCALE = 0.86;
+  const SLENDER_XY = 0.96;
+  const SLENDER_Z = 1.0;
+  const RADIUS_SCALE = 0.9;
   for (const b of branches) {
     for (const p of b.pts) {
       p[0] *= SLENDER_XY;
@@ -551,13 +564,12 @@ function buildMotes(randomSeed) {
 }
 
 function measureFont() {
-  const targetFont = Math.max(8, Math.min(11, Math.sqrt((window.innerWidth * window.innerHeight) / (0.69 * 15000))));
-  let fontPx = targetFont;
-  const maxCells = 24000;
-  const estCells = (window.innerWidth * window.innerHeight) / (0.69 * fontPx * fontPx);
-  if (estCells > maxCells) {
-    fontPx = Math.sqrt((window.innerWidth * window.innerHeight) / (0.69 * maxCells));
-  }
+  // Higher-resolution glyph grid: roughly 42k cells at any desktop size, with
+  // smaller monospace cells (down to ~4.6px on small screens).
+  const area = window.innerWidth * window.innerHeight;
+  const targetCells = 42000;
+  let fontPx = Math.sqrt(area / (0.69 * targetCells));
+  fontPx = Math.max(4.6, Math.min(8.0, fontPx));
   ctx.font = `${FONT_WEIGHT} ${fontPx}px ${FONT_STACK}`;
   const advance = ctx.measureText("M").width;
   return { fontPx, advance };
@@ -612,6 +624,7 @@ function resize() {
   const hadTree = !!tree;
   const prevT = hadTree && !REDUCED ? ((now - startAt) / 1000) * timeScale : 0;
   const prevBlooms = hadTree ? tree.sites.map((s) => s.bloom) : null;
+  const prevLeaves = hadTree ? tree.sites.map((s) => s.leaf) : null;
   W = nextW;
   H = nextH;
   DPR = nextDPR;
@@ -634,12 +647,27 @@ function resize() {
   bgGrad.addColorStop(0, "#231c15");
   bgGrad.addColorStop(0.5, "#13110e");
   bgGrad.addColorStop(1, "#0b0f0c");
+  vignetteGrad = ctx.createRadialGradient(
+    W * 0.5,
+    H * 0.47,
+    Math.min(W, H) * 0.3,
+    W * 0.5,
+    H * 0.5,
+    Math.hypot(W, H) * 0.58
+  );
+  vignetteGrad.addColorStop(0, "rgba(0,0,0,0)");
+  vignetteGrad.addColorStop(0.62, "rgba(0,0,0,0.12)");
+  vignetteGrad.addColorStop(1, "rgba(0,0,0,0.52)");
 
   radius = Math.max(48, Math.min(W, H) * 0.08);
   tree = buildTree3D(seed);
   if (prevBlooms) {
     const count = Math.min(prevBlooms.length, tree.sites.length);
     for (let i = 0; i < count; i++) tree.sites[i].bloom = prevBlooms[i];
+  }
+  if (prevLeaves) {
+    const count = Math.min(prevLeaves.length, tree.sites.length);
+    for (let i = 0; i < count; i++) tree.sites[i].leaf = prevLeaves[i];
   }
   motes = buildMotes(seed);
   particles = [];
@@ -817,7 +845,16 @@ function drawGround(t) {
       if (dens < 0.55) continue;
       if (tHit > depthBuf[idx]) continue;
       const baseShadow = Math.min(1, rad / 1.3);
-      const lum = (0.08 + (dens - 0.55) * 1.65) * (0.5 + 0.5 * baseShadow) * (0.85 + 0.3 * (dither[idx] / 255));
+      const sdx = (wx - 0.85) / (R * 0.62);
+      const sdy = (wy + 0.55) / (R * 0.5);
+      const cast = Math.max(0, 1 - Math.hypot(sdx, sdy));
+      const dapple = 0.62 + 0.38 * noise2(wx * 2.7 + 3.1, wy * 2.7 + 8.4);
+      const castShade = 1 - 0.52 * Math.pow(cast, 1.35) * dapple;
+      const lum =
+        (0.08 + (dens - 0.55) * 1.65) *
+        (0.5 + 0.5 * baseShadow) *
+        (0.85 + 0.3 * (dither[idx] / 255)) *
+        castShade;
       if (lum < 0.03) continue;
       const gi = rampIndex(Math.min(0.55, lum * 0.85));
       const useMoss = fine > 0.58;
@@ -926,9 +963,16 @@ function drawBranch(branch, t) {
     havePrev = true;
     const sw = s * branch.len + branch.off;
     // oclusion ambiental: union con el padre y contacto con el suelo
-    const aoJ = branch.isLat ? 0.7 + 0.3 * Math.min(1, s * 4.5) : 1;
-    const aoG = branch.isRoot ? 1 : 0.8 + 0.2 * Math.min(1, wz / 0.7);
-    const aoAll = aoJ * aoG;
+    const aoJ = branch.isLat ? 0.64 + 0.36 * Math.min(1, s * 4.5) : 1;
+    const aoG = branch.isRoot ? 1 : 0.72 + 0.28 * Math.min(1, wz / 0.7);
+    let aoCanopy = 1;
+    if (!branch.isTrunk && !branch.isRoot && wz > 0.5) {
+      const rr =
+        Math.hypot(wx - tree.cx, wy - tree.cy, (wz - tree.cz) * 0.55) /
+        Math.max(0.001, tree.radius);
+      aoCanopy = 0.64 + 0.36 * Math.min(1, rr * 1.12);
+    }
+    const aoAll = aoJ * aoG * aoCanopy;
 
     if (rpx < 0.66) {
       const c = Math.floor(sx / cw);
@@ -980,7 +1024,7 @@ function drawBranch(branch, t) {
           const f1 = noise2(across * rw * 7 + branch.off, sw * 1.7);
           const f2 = noise2(across * rw * 15 + branch.off * 1.3 + 7.1, sw * 3.6 + 3.3);
           const fiss = f1 * 0.65 + f2 * 0.35;
-          lum *= (0.7 + 0.55 * fiss) * (fiss < 0.3 ? 0.85 : 1);
+          lum *= (0.58 + 0.72 * fiss) * (fiss < 0.32 ? 0.8 : 1);
         }
         const idx = r * cols + c;
         const lumD = Math.min(1, Math.max(0.03, lum + (dither[idx] / 255 - 0.5) * 0.16));
@@ -1026,9 +1070,9 @@ function drawBuds(t) {
 
 function drawFlowers(t) {
   for (const s of tree.sites) {
-    if (s.bloom <= 0.02 || t < s.reveal) continue;
+    if (t < s.reveal || s.leaf <= 0.02) continue;
     const b = s.bloom;
-    const open = 1 - Math.pow(1 - b, 2.2);
+    const open = 1 - Math.pow(1 - s.leaf, 2.2);
     const nx = s.nx;
     const ny = s.ny;
     const nz = s.nz;
@@ -1062,11 +1106,20 @@ function drawFlowers(t) {
 
     const invZ = focal / s.zc;
     const minCell = Math.min(cw, ch);
+    const fog = Math.max(0, Math.min(1, (s.zc - tree.radius * 2.15) / (tree.radius * 2.05)));
+    const radial = Math.min(
+      1,
+      (Math.hypot(s.wx - tree.cx, s.wy - tree.cy, (s.wz - tree.cz) * 0.55) /
+        Math.max(0.001, tree.radius)) *
+        1.12
+    );
+    const canopyAO = 0.58 + 0.42 * radial;
+    const skyLight = 0.82 + 0.18 * Math.min(1, s.wz / Math.max(1, tree.height));
 
-    // Follaje verde que brota alrededor del punto de floracion
-    const leafScale = s.size * (0.3 + 0.9 * open);
+    // Follaje verde: se abre solo en cuanto la rama alcanza el racimo
+    const leafScale = s.size * (0.34 + 0.92 * open);
     const leafPx = leafScale * invZ;
-    const leafU = Math.max(2, Math.min(5, Math.ceil(leafPx / (minCell * 0.5)) + 1));
+    const leafU = Math.max(2, Math.min(6, Math.ceil(leafPx / (minCell * 0.5)) + 1));
     const leafV = Math.max(1, Math.min(3, Math.ceil(leafPx * 0.36 / (minCell * 0.6)) + 1));
     for (let k = 0; k < s.leaves; k++) {
       const ang = s.leafSpread + (k / s.leaves) * Math.PI * 2 + Math.sin(t * 0.7 + s.phase + k) * 0.08;
@@ -1078,7 +1131,7 @@ function drawFlowers(t) {
       const adx = -b1x * sa + b2x * ca;
       const ady = -b1y * sa + b2y * ca;
       const adz = -b1z * sa + b2z * ca;
-      const len = leafScale * (k % 2 ? 0.85 : 1);
+      const len = leafScale * (k % 2 ? 0.82 : 1) * (0.88 + 0.18 * (k / s.leaves));
       const halfW = len * 0.34;
       for (let iu = 0; iu <= leafU; iu++) {
         const u = iu / leafU;
@@ -1116,8 +1169,9 @@ function drawFlowers(t) {
           const diff = Math.max(0, nnx * LIGHT_X + nny * LIGHT_Y + nnz * LIGHT_Z);
           const facing = Math.abs(nnx * toCamX + nny * toCamY + nnz * toCamZ);
           const rim = (1 - facing) * (1 - facing) * 0.24;
-          let lum = 0.17 + 0.58 * diff + 0.12 * (0.5 + 0.5 * nnz) + rim;
-          lum *= s.greenTint * (0.72 + 0.28 * open);
+          const grain = 0.84 + 0.32 * hash2(pw * 3.7 + k * 2.3, pzw * 3.7 + pyw * 2.1 + s.phase);
+          let lum = 0.16 + 0.6 * diff + 0.12 * (0.5 + 0.5 * nnz) + rim;
+          lum *= s.greenTint * canopyAO * skyLight * (0.76 + 0.26 * open) * (1 - 0.55 * fog) * grain;
           const c = Math.floor(sx / cw);
           const r = Math.floor(sy / ch);
           if (c < 0 || c >= cols || r < 0 || r >= rows) continue;
@@ -1138,7 +1192,7 @@ function drawFlowers(t) {
     if (!s.hasFlower || b <= 0.22) continue;
     const fb = Math.min(1, (b - 0.22) / 0.55);
     const openF = 1 - Math.pow(1 - fb, 2);
-    const fScale = s.size * (0.28 + 0.46 * openF);
+    const fScale = s.size * (0.28 + 0.46 * openF) * s.blossomSize;
     const fPx = fScale * invZ;
     const uSteps = Math.max(2, Math.min(5, Math.ceil(fPx / (minCell * 0.48)) + 1));
     const vSteps = Math.max(1, Math.min(3, Math.ceil(fPx * 0.34 / (minCell * 0.58)) + 1));
@@ -1194,7 +1248,7 @@ function drawFlowers(t) {
           const facing = Math.abs(nnx * toCamX + nny * toCamY + nnz * toCamZ);
           const rim = (1 - facing) * (1 - facing) * 0.2;
           let lum = 0.3 + 0.6 * diff + 0.1 * (0.5 + 0.5 * nnz) + rim;
-          lum *= 0.86 + 0.26 * s.tint;
+          lum *= (0.86 + 0.26 * s.tint) * (1 - 0.45 * fog);
           const c = Math.floor(sx / cw);
           const r = Math.floor(sy / ch);
           if (c < 0 || c >= cols || r < 0 || r >= rows) continue;
@@ -1237,6 +1291,10 @@ function updateSites(t, dt, now) {
     s.sx = P.x;
     s.sy = P.y;
     s.zc = P.z;
+    if (t >= s.reveal) {
+      if (s.leaf < 1) s.leaf = Math.min(1, s.leaf + dt * 1.9);
+      if (s.autoBloom && s.bloom < 1) s.bloom = Math.min(1, s.bloom + dt * 0.6);
+    }
     let inZone = false;
     if (active && t >= s.reveal && s.zc > 0.2) {
       const dx = s.sx - pointer.x;
@@ -1251,7 +1309,8 @@ function updateSites(t, dt, now) {
       }
     }
     if (!inZone && s.bloom > 0) {
-      s.bloom = Math.max(0, s.bloom - dt * 0.85);
+      const floor = s.autoBloom ? 1 : 0;
+      if (s.bloom > floor) s.bloom = Math.max(floor, s.bloom - dt * 0.85);
     }
   }
 }
@@ -1453,10 +1512,14 @@ function drawScene() {
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "lighter";
-  ctx.globalAlpha = 0.28;
+  ctx.globalAlpha = 0.2;
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(glowCanvas, 0, 0, canvas.width, canvas.height);
   ctx.restore();
+  if (vignetteGrad) {
+    ctx.fillStyle = vignetteGrad;
+    ctx.fillRect(0, 0, W, H);
+  }
 }
 
 function frame(now) {

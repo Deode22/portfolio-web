@@ -53,7 +53,7 @@ export function MapBasemapToggle({ value, onValueChange }: Props) {
       }}
       spacing={0}
       aria-label={basemapControlCopy.groupLabel}
-      className="inline-flex items-center gap-px! rounded-none! border border-rule bg-background/85 p-px shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_12px_28px_-18px_rgba(10,11,10,0.9)] backdrop-blur-md"
+      className="inline-flex items-center gap-0.5! rounded-none! border border-rule-strong/70 bg-background/85 p-1  backdrop-blur-md"
     >
       {mapBasemaps.map((basemap) => {
         const Icon = ICONS[basemap.id];
@@ -70,7 +70,7 @@ export function MapBasemapToggle({ value, onValueChange }: Props) {
               >
                 <span
                   aria-hidden
-                  className="absolute inset-0 bg-primary opacity-0 transition-opacity duration-fast ease-console group-data-[state=on]:opacity-100"
+                  className="absolute inset-0 rounded-none bg-primary opacity-0 transition-opacity duration-fast ease-console group-data-[state=on]:opacity-100"
                 />
                 <Icon
                   aria-hidden

@@ -117,10 +117,10 @@ export function MapSandbox() {
   }, []);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
-        <div className="flex min-w-0 flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule pb-3">
+    <div className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_21rem]">
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
             <MapLayerToggle value={activeId} onValueChange={setActiveId} />
             <span className="label-mono text-muted-foreground">
               {activeLayer.attribution}
@@ -130,7 +130,7 @@ export function MapSandbox() {
           <div
             role="region"
             aria-label={`${activeLayer.label} field map`}
-            className="relative aspect-[16/10] w-full overflow-hidden border border-rule bg-background"
+            className="relative aspect-[16/10] w-full overflow-hidden rounded-none border border-rule-strong/60 bg-background "
           >
             {useFallback ? (
               <StatusPlate {...mapStatusCopy.noWebGL} />
@@ -171,10 +171,10 @@ export function MapSandbox() {
 
       {/* Same data the map shows, one disclosure away — keyboard reachable and
           announced, so the no-WebGL and screen-reader paths stay intact. */}
-      <details className="group border border-rule bg-background">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 transition-colors duration-fast ease-console hover:bg-surface focus-visible:text-brand-strong [&::-webkit-details-marker]:hidden">
+      <details className="group overflow-hidden rounded-none border border-rule/80 bg-card/40">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 transition-colors duration-fast ease-console hover:bg-card/70 focus-visible:text-brand-strong [&::-webkit-details-marker]:hidden">
           <span className="label-mono text-brand-strong">
-            {"// accessible feature table"}
+            Accessible feature table
           </span>
           <span className="flex items-center gap-3">
             <span className="label-mono hidden text-muted-foreground sm:inline">
@@ -214,6 +214,7 @@ function StatusPlate({
       <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
         {body}
       </p>
+
     </div>
   );
 }

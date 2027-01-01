@@ -97,9 +97,17 @@ key, or under `prefers-reduced-motion`.
 
 `src/data/sections.ts` remains the single source of truth for section order,
 index (`01`–`07`) and label. `SectionShell` renders the console rail: index,
-label, optional readout and a full-height vertical hairline, followed by the
-content column. Sections alternate `bg-background` and `bg-surface` bands
+label, optional readout and a vertical hairline, sticky on desktop, followed by
+the content column. Sections alternate `bg-background` and `bg-surface` bands
 separated by 1px `border-rule`. The shell stays a Server Component.
+
+The recovered Bosque Vivo layer keeps every panel rectilinear: the frosted
+console header uses square active tabs and a moss-tinted sprout mark, stats sit
+in straight `bg-card/60` hairline cards, projects/experience/stack/pipeline/
+contact use straight hairline surfaces with moss and sand accents, the map
+chrome is themed from the palette, and feature cards keep only their soft mist
+glow behind a square frame. The portrait photo stays in a square 4:5 plate in
+the hero, with Space Grotesk as the single display voice.
 
 ## Motion
 

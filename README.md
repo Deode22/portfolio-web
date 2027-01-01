@@ -22,6 +22,12 @@ comfortable and JetBrains Mono is reserved for measurements and code. Panels
 stay rectilinear — small 0.25rem corners, 1px hairlines and flat surfaces — and
 every text pairing clears WCAG AA in both modes.
 
+The recovered layout layer adds a frosted console header with a moss sprout
+mark and square active tabs, a sticky hairline section rail, straight hairline
+cards for stats, projects, experience, stack, pipeline and contact, soft
+moss/clay mist behind the hero and feature frames, themed MapLibre chrome, and
+Daniel's portrait back in a square 4:5 plate in the hero.
+
 The opening moment is the original custom ASCII canopy bloom built for this
 site (`src/components/entrance/ascii-bloom.js`): an interactive 3D ASCII tree
 that grows on first load and can be replayed any time with the `00 Tree` nav

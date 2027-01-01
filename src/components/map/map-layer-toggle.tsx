@@ -28,7 +28,7 @@ export function MapLayerToggle({ value, onValueChange }: Props) {
         if (v) onValueChange(v);
       }}
       spacing={0}
-      className="flex flex-wrap gap-px bg-rule p-px md:flex-nowrap"
+      className="flex flex-wrap gap-1 rounded-none border border-rule/80 bg-card/60 p-1 md:flex-nowrap"
       aria-label="Map layer"
     >
       {mapLayers.map((l) => (
@@ -45,7 +45,7 @@ function ToggleIconItem({ layer }: { layer: MapLayer }) {
       value={layer.id}
       aria-label={layer.label}
       title={layer.label}
-      className="flex items-center gap-2 bg-surface px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-muted-foreground data-[state=on]:text-foreground"
+      className="flex items-center gap-2 rounded-none! border-0! bg-transparent px-3.5 py-1.5 font-mono text-xs uppercase tracking-wide text-muted-foreground transition-colors duration-fast ease-console data-[state=on]:bg-card data-[state=on]:text-foreground"
     >
       <Icon className="size-3.5" aria-hidden />
       <span className="hidden md:inline">{layer.shortLabel}</span>
