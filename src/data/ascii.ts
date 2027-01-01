@@ -2,7 +2,14 @@
  * Copy and catalogue for every ascii-magic-art piece on the page. The
  * component reads these slugs; no piece name is hard-coded in JSX.
  */
-export type AsciiSlug = "wireframe-globe" | "fern-fractal" | "mountain-sunrise";
+export type AsciiSlug =
+  | "satellite-orbit"
+  | "wireframe-globe"
+  | "git-branching"
+  | "timeline"
+  | "data-flow"
+  | "fern-fractal"
+  | "mountain-sunrise";
 
 export type AsciiEntry = {
   slug: AsciiSlug;
@@ -12,12 +19,39 @@ export type AsciiEntry = {
   caption: string;
 };
 
-export const asciiCopy: Record<"map" | "stack" | "horizon", AsciiEntry> = {
+export const asciiCopy: Record<
+  "hero" | "map" | "projects" | "experience" | "pipeline" | "stack" | "horizon",
+  AsciiEntry
+> = {
+  hero: {
+    slug: "satellite-orbit",
+    aria: "Satellite orbiting a cloudy planet drawn in ASCII",
+    title: "Orbital pass",
+    caption: "Earth observation in motion.",
+  },
   map: {
     slug: "wireframe-globe",
     aria: "Slow-turning wireframe globe drawn in ASCII",
     title: "Planetary view",
     caption: "One parcel of a turning world.",
+  },
+  projects: {
+    slug: "git-branching",
+    aria: "Commit graph drawing feature branches in ASCII",
+    title: "Commit graph",
+    caption: "Small tools, branched and shipped.",
+  },
+  experience: {
+    slug: "timeline",
+    aria: "Timeline marker revealing milestones drawn in ASCII",
+    title: "Milestones",
+    caption: "The route so far.",
+  },
+  pipeline: {
+    slug: "data-flow",
+    aria: "Animated data pipeline diagram drawn in ASCII",
+    title: "Data flow",
+    caption: "From source to delivery.",
   },
   stack: {
     slug: "fern-fractal",

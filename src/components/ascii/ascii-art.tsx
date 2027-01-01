@@ -23,10 +23,30 @@ const PIECES: Record<
   AsciiSlug,
   { cols: number; rows: number; load: () => Promise<AsciiPieceModule> }
 > = {
+  "satellite-orbit": {
+    cols: 96,
+    rows: 38,
+    load: () => import("ascii-magic-art/pieces/satellite-orbit.js"),
+  },
   "wireframe-globe": {
     cols: 60,
     rows: 30,
     load: () => import("ascii-magic-art/pieces/wireframe-globe.js"),
+  },
+  "git-branching": {
+    cols: 96,
+    rows: 17,
+    load: () => import("ascii-magic-art/pieces/git-branching.js"),
+  },
+  timeline: {
+    cols: 96,
+    rows: 17,
+    load: () => import("ascii-magic-art/pieces/timeline.js"),
+  },
+  "data-flow": {
+    cols: 96,
+    rows: 24,
+    load: () => import("ascii-magic-art/pieces/data-flow.js"),
   },
   "fern-fractal": {
     cols: 90,

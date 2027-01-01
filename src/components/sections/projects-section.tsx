@@ -1,4 +1,6 @@
+import { asciiCopy } from "@/data/ascii";
 import { projects, projectsIntro } from "@/data/projects";
+import { SectionAsciiFigure } from "@/components/ascii/section-figure";
 import {
   FeaturedProject,
   ProjectRow,
@@ -25,8 +27,13 @@ export function ProjectsSection() {
 
   return (
     <SectionShell id="projects">
-      <SectionHeading id="projects">Field-tested open source.</SectionHeading>
-      <SectionLede>{projectsIntro}</SectionLede>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
+        <div className="flex flex-col gap-5">
+          <SectionHeading id="projects">Field-tested open source.</SectionHeading>
+          <SectionLede>{projectsIntro}</SectionLede>
+        </div>
+        <SectionAsciiFigure entry={asciiCopy.projects} />
+      </div>
 
       {featured ? <FeaturedProject project={featured} /> : null}
 

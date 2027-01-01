@@ -1,6 +1,6 @@
 import { asciiCopy } from "@/data/ascii";
 import { skillGroups, stackIntro } from "@/data/skills";
-import { AsciiArt } from "@/components/ascii/ascii-art";
+import { SectionAsciiFigure } from "@/components/ascii/section-figure";
 import {
   SectionHeading,
   SectionLede,
@@ -13,24 +13,12 @@ import {
 export function StackSection() {
   return (
     <SectionShell id="stack">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-center">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
         <div className="flex flex-col gap-5">
           <SectionHeading id="stack">The toolbox.</SectionHeading>
           <SectionLede>{stackIntro}</SectionLede>
         </div>
-        <figure className="hidden justify-self-end lg:block">
-          <AsciiArt
-            piece={asciiCopy.stack.slug}
-            label={asciiCopy.stack.aria}
-            mono
-            inkClassName="text-moss"
-            maxSize={6.5}
-            className="w-[14rem] opacity-70 transition-opacity duration-base ease-console hover:opacity-100"
-          />
-          <figcaption className="label-mono mt-2 text-right text-muted-foreground">
-            {asciiCopy.stack.title}
-          </figcaption>
-        </figure>
+        <SectionAsciiFigure entry={asciiCopy.stack} />
       </div>
 
       <div className="grid gap-4">

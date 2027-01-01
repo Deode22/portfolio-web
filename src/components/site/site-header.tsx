@@ -77,15 +77,13 @@ export function SiteHeader() {
             href="#hero"
             className="pressable group inline-flex shrink-0 items-center gap-2.5 rounded-none text-foreground transition-colors duration-fast ease-console hover:text-brand-strong focus-visible:text-brand-strong"
           >
-            <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden border border-rule-strong/70 bg-background transition-colors duration-fast ease-console group-hover:border-moss/50">
-              <Image
-                src="/images/brand-mark.png"
-                alt=""
-                width={32}
-                height={32}
-                className="size-full object-cover"
-              />
-            </span>
+            <Image
+              src="/images/brand-mark.png"
+              alt=""
+              width={32}
+              height={32}
+              className="size-8 shrink-0 object-cover"
+            />
             <span className="label-mono">
               DFV<span className="text-brand-strong">.field</span>
             </span>

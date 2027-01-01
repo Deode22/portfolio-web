@@ -1,12 +1,14 @@
 import { Suspense } from "react";
 import { ArrowDownToLine, ArrowUpRight, Code, Briefcase, MapPin } from "lucide-react";
 
+import { asciiCopy } from "@/data/ascii";
 import { siteCopy } from "@/data/profile";
 import { stats } from "@/data/stats";
 import { highlights } from "@/data/highlights";
 import { assetUrl, resolveAsset } from "@/lib/assets";
 import { Button } from "@/components/ui/button";
 import { AssetImage } from "@/components/ui/asset-image";
+import { SectionAsciiFigure } from "@/components/ascii/section-figure";
 import { StatCounter } from "@/components/sections/hero-stat";
 import { HighlightCard } from "@/components/sections/highlight-card";
 
@@ -137,6 +139,11 @@ export function HeroSection() {
                 className="bg-surface"
               />
             </div>
+            <SectionAsciiFigure
+              entry={asciiCopy.hero}
+              mono={false}
+              className="mt-5 justify-self-end"
+            />
           </div>
         </div>
 

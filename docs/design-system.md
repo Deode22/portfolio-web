@@ -80,11 +80,19 @@ with a `ResizeObserver`, and remaps the palette to the CSS ink colour when
 
 Pieces currently on the page (copy/aria in `src/data/ascii.ts`):
 
-| Where        | Piece             | Mode         |
-| ------------ | ----------------- | ------------ |
-| Map heading  | `wireframe-globe` | mono moss    |
-| Stack heading| `fern-fractal`    | mono moss    |
-| Contact close| `mountain-sunrise`| full colour  |
+| Where             | Piece             | Mode        |
+| ----------------- | ----------------- | ----------- |
+| Hero under photo  | `satellite-orbit` | full colour |
+| Map heading       | `wireframe-globe` | mono moss   |
+| Projects heading  | `git-branching`   | mono moss   |
+| Experience heading| `timeline`        | mono moss   |
+| Pipeline heading  | `data-flow`       | mono moss   |
+| Stack heading     | `fern-fractal`    | mono moss   |
+| Contact close     | `mountain-sunrise`| full colour |
+
+`SectionAsciiFigure` (`src/components/ascii/section-figure.tsx`) is the shared
+heading-side wrapper: a 22rem column, mono moss ink, small 15–16px caption in
+mono, hidden below `lg`.
 
 The first-load entrance (`src/components/entrance/`) is the original custom
 ASCII canopy bloom written for this site (it lives in `ascii-bloom.js`, shares
@@ -104,8 +112,8 @@ sticky positioning on desktop, followed by the content column. Readout captions
 stays a Server Component.
 
 The recovered Bosque Vivo layer keeps every panel rectilinear: the frosted
-console header uses square active tabs and the favicon brand mark (extracted to
-`public/images/brand-mark.png`), stats sit in straight `bg-card/60` hairline
+console header uses square active tabs and the unframed favicon brand mark
+(extracted to `public/images/brand-mark.png`), stats sit in straight `bg-card/60` hairline
 cards, projects/experience/stack/pipeline/contact use straight hairline
 surfaces with moss and sand accents, the map chrome is themed from the palette,
 and feature cards keep only their soft mist glow behind a square frame. The

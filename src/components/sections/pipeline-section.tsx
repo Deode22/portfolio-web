@@ -8,8 +8,10 @@ import {
   useReducedMotion,
 } from "motion/react";
 
+import { asciiCopy } from "@/data/ascii";
 import { pipelineIntro, pipelineNodes } from "@/data/pipeline";
 import { cn } from "@/lib/utils";
+import { SectionAsciiFigure } from "@/components/ascii/section-figure";
 import {
   SectionHeading,
   SectionLede,
@@ -39,8 +41,13 @@ export function PipelineSection() {
   return (
     <SectionShell id="pipeline" tone="surface">
       <div ref={wrapRef} className="flex flex-col gap-8 lg:gap-10">
-        <SectionHeading id="pipeline">From satellite pass to dashboard.</SectionHeading>
-        <SectionLede>{pipelineIntro}</SectionLede>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
+          <div className="flex flex-col gap-5">
+            <SectionHeading id="pipeline">From satellite pass to dashboard.</SectionHeading>
+            <SectionLede>{pipelineIntro}</SectionLede>
+          </div>
+          <SectionAsciiFigure entry={asciiCopy.pipeline} />
+        </div>
 
         {/* Desktop / wide: horizontal trace with five nodes */}
         <div className="hidden md:block">

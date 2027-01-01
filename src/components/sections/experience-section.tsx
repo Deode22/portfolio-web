@@ -1,4 +1,6 @@
+import { asciiCopy } from "@/data/ascii";
 import { experiences, experienceIntro } from "@/data/experience";
+import { SectionAsciiFigure } from "@/components/ascii/section-figure";
 import {
   SectionHeading,
   SectionLede,
@@ -12,8 +14,13 @@ import {
 export function ExperienceSection() {
   return (
     <SectionShell id="experience">
-      <SectionHeading id="experience">Where the work happened.</SectionHeading>
-      <SectionLede>{experienceIntro}</SectionLede>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
+        <div className="flex flex-col gap-5">
+          <SectionHeading id="experience">Where the work happened.</SectionHeading>
+          <SectionLede>{experienceIntro}</SectionLede>
+        </div>
+        <SectionAsciiFigure entry={asciiCopy.experience} />
+      </div>
 
       <ol className="flex flex-col gap-4">
         {experiences.map((e) => (
