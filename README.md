@@ -22,8 +22,9 @@ comfortable and JetBrains Mono is reserved for measurements and code. Panels
 stay rectilinear — small 0.25rem corners, 1px hairlines and flat surfaces — and
 every text pairing clears WCAG AA in both modes.
 
-The recovered layout layer adds a frosted console header with a moss sprout
-mark and square active tabs, a sticky hairline section rail, straight hairline
+The recovered layout layer adds a frosted console header with the favicon
+brand mark (`public/images/brand-mark.png`) and square active tabs, a sticky
+hairline section rail with boxed index chips (no readout captions), straight hairline
 cards for stats, projects, experience, stack, pipeline and contact, soft
 moss/clay mist behind the hero and feature frames, themed MapLibre chrome, and
 Daniel's portrait back in a square 4:5 plate in the hero.

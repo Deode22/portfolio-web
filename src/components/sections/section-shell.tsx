@@ -6,9 +6,9 @@ import { Reveal } from "@/components/sections/section-reveal";
 import { SectionDrift } from "@/components/sections/section-drift";
 
 /**
- * Shared section chrome. A calm left rail carries the index, label and live
- * readout, and becomes sticky on desktop so the reader always knows where
- * they are without a loud console strip.
+ * Shared section chrome. A calm left rail carries a boxed index and the
+ * section label, sticky on desktop, with a vertical hairline separating it
+ * from the content column.
  *
  * Stays a Server Component: `SectionHeading` receives the section id
  * explicitly instead of reading it from a React context, and `Reveal` is a
@@ -22,8 +22,6 @@ export function sectionHeadingId(id: SectionId): string {
 
 type ShellProps = {
   id: SectionId;
-  /** Live readout rendered under the label, e.g. "4 repos". */
-  readout?: ReactNode;
   /** Band surface. Alternating bands break the page up without nesting cards. */
   tone?: "base" | "surface";
   className?: string;
@@ -32,7 +30,6 @@ type ShellProps = {
 
 export function SectionShell({
   id,
-  readout,
   tone = "base",
   className,
   children,
@@ -54,21 +51,13 @@ export function SectionShell({
           <div className="lg:sticky lg:top-28 lg:self-start lg:border-r lg:border-rule lg:pr-8">
             <SectionDrift range={14}>
               <Reveal index={0}>
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="numeric label-mono text-brand-strong">
-                      {meta.index}
-                    </span>
-                    <span aria-hidden className="h-px w-6 bg-rule-strong" />
-                    <span className="label-mono text-muted-foreground">
-                      {meta.label}
-                    </span>
-                  </div>
-                  {readout ? (
-                    <p className="numeric label-mono text-muted-foreground">
-                      {readout}
-                    </p>
-                  ) : null}
+                <div className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-2.5">
+                  <span className="numeric inline-flex h-8 min-w-10 items-center justify-center border border-rule-strong/70 bg-card/40 px-2 font-mono text-xs font-medium tracking-[0.14em] text-brand-strong">
+                    {meta.index}
+                  </span>
+                  <span className="label-mono text-muted-foreground">
+                    {meta.label}
+                  </span>
                 </div>
               </Reveal>
             </SectionDrift>

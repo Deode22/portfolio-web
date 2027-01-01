@@ -24,7 +24,7 @@ export function ProjectsSection() {
   const [featured, ...rest] = sorted;
 
   return (
-    <SectionShell id="projects" readout={`${sorted.length} repos`}>
+    <SectionShell id="projects">
       <SectionHeading id="projects">Field-tested open source.</SectionHeading>
       <SectionLede>{projectsIntro}</SectionLede>
 

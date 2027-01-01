@@ -10,7 +10,7 @@ import {
 
 export function MapSandboxSection() {
   return (
-    <SectionShell id="map" readout="Spain / 3 sites" tone="surface">
+    <SectionShell id="map" tone="surface">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-center">
         <div className="flex flex-col gap-5">
           <SectionHeading id="map">Read the terrain, not a screenshot.</SectionHeading>

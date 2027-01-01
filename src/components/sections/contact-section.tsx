@@ -17,7 +17,6 @@ export function ContactSection() {
     <>
       <SectionShell
         id="contact"
-        readout={siteCopy.locationShort}
         tone="surface"
         className="border-b-0"
       >

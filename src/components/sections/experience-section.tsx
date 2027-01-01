@@ -11,7 +11,7 @@ import {
  */
 export function ExperienceSection() {
   return (
-    <SectionShell id="experience" readout={`${experiences.length} roles`}>
+    <SectionShell id="experience">
       <SectionHeading id="experience">Where the work happened.</SectionHeading>
       <SectionLede>{experienceIntro}</SectionLede>
 

@@ -12,7 +12,7 @@ import {
  */
 export function StackSection() {
   return (
-    <SectionShell id="stack" readout={`${skillGroups.length} groups`}>
+    <SectionShell id="stack">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-center">
         <div className="flex flex-col gap-5">
           <SectionHeading id="stack">The toolbox.</SectionHeading>

@@ -96,18 +96,22 @@ key, or under `prefers-reduced-motion`.
 ## Section rhythm
 
 `src/data/sections.ts` remains the single source of truth for section order,
-index (`01`–`07`) and label. `SectionShell` renders the console rail: index,
-label, optional readout and a vertical hairline, sticky on desktop, followed by
-the content column. Sections alternate `bg-background` and `bg-surface` bands
-separated by 1px `border-rule`. The shell stays a Server Component.
+index (`01`–`07`) and label. `SectionShell` renders the clean console rail: a
+boxed hairline index chip above the section label, a vertical hairline and
+sticky positioning on desktop, followed by the content column. Readout captions
+(counts, sites) were removed so the enumerator stays quiet. Sections alternate
+`bg-background` and `bg-surface` bands separated by 1px `border-rule`. The shell
+stays a Server Component.
 
 The recovered Bosque Vivo layer keeps every panel rectilinear: the frosted
-console header uses square active tabs and a moss-tinted sprout mark, stats sit
-in straight `bg-card/60` hairline cards, projects/experience/stack/pipeline/
-contact use straight hairline surfaces with moss and sand accents, the map
-chrome is themed from the palette, and feature cards keep only their soft mist
-glow behind a square frame. The portrait photo stays in a square 4:5 plate in
-the hero, with Space Grotesk as the single display voice.
+console header uses square active tabs and the favicon brand mark (extracted to
+`public/images/brand-mark.png`), stats sit in straight `bg-card/60` hairline
+cards, projects/experience/stack/pipeline/contact use straight hairline
+surfaces with moss and sand accents, the map chrome is themed from the palette,
+and feature cards keep only their soft mist glow behind a square frame. The
+hero has no status bar or caption under the portrait: location and coordinates
+sit as a quiet meta row directly below the description, the portrait stays in a
+square 4:5 plate, and Space Grotesk remains the single display voice.
 
 ## Motion
 

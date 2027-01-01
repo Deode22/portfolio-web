@@ -37,7 +37,7 @@ export function PipelineSection() {
   );
 
   return (
-    <SectionShell id="pipeline" readout={`${pipelineNodes.length} stages`} tone="surface">
+    <SectionShell id="pipeline" tone="surface">
       <div ref={wrapRef} className="flex flex-col gap-8 lg:gap-10">
         <SectionHeading id="pipeline">From satellite pass to dashboard.</SectionHeading>
         <SectionLede>{pipelineIntro}</SectionLede>

@@ -78,6 +78,13 @@ const manifest: ReadonlyArray<Asset> = [
     label: "PNOA LiDAR canopy stands",
     status: "present",
     bytes: 4677
+  },
+  {
+    path: "images/brand-mark.png",
+    kind: "image",
+    label: "brand mark",
+    status: "present",
+    bytes: 55246
   }
 ] as const;
 
